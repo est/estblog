@@ -956,18 +956,22 @@ CFACF72F5EB60EA15F89E3AF66732545</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/632693"  rel="bookmark" >
-              <h2 class="card-title">24小时没看cnBeta和Google Reader了</h2>
+            <a href="/archives/632661"  rel="bookmark" >
+              <h2 class="card-title">Python中Unicode转string绝对不会exception的方法</h2>
             </a>
-            <p class="card-text"><p>成都的雨：</p>
-<p><a href="http://picasaweb.google.com/electronixtar/DropBox?authkey=EJI6sPMp8Eo#5251090180173043922"><img alt="Chengdu rain" src="http://lh3.ggpht.com/electronixtar/SN-esojBmNI/AAAAAAAAAMI/SfP0Bg5J9Pw/s400/200809272337_412.jpg" /></a></p>
-<p>这几天在实习的公司里，做一个不大不小的项目，用到了asyncore和cx_Oracle，写了个738字节长的SQL查询语句，解决了<a href="http://initiative.yo2.cn/archives/632661">Python乱码问题</a>。虽然拖延了工期，加班了，心里还是有那么一点高兴的。哈哈～～</p>
-<p>上传图片<a href="http://picasaweb.google.com/electronixtar/">到Picasa</a>的时候，想到了。其实Picasa, Youtube, Flickr这样的网站，需求很简单：</p>
-<p>1. 满足偷 <em>铆在墙上。第九层楼道高于我的视线，所以没看见什么。在对面五层楼的护栏上，排着七盆花草。时节还没完全来到，有三盆</em> 窥和集体偷 <em>铆在墙上。第九层楼道高于我的视线，所以没看见什么。在对面五层楼的护栏上，排着七盆花草。时节还没完全来到，有三盆</em> 窥的需要。以及digg、群体讨论和炒作。<br />
-2. 满足有了数码设备，把照片、图片、音频等方便发布到网上并流畅、方便观看的需要。<br />
-3. 最后创造社区自己的价值和价值观。</p>
-<p>24小时没看cnBeta和Google Reader了。这个记录能坚持多久呢？</p>
-<p>So concentrate and WIN!</p></p>
+            <p class="card-text"><p>如果你被这个错误信息惹冒火了</p>
+<p><code>UnicodeEncodeError: 'ascii' codec can't encode character \x4b in position 0: ordinal not in range(12 ![8\)](http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif)</code></p>
+<p>可以试试这个函数：</p>
+<pre><code>def fstr(input, encoding='utf-8'):
+        &quot;&quot;&quot;Force convert &quot;&quot;&quot;
+        import cStringIO, codecs
+        s = cStringIO.StringIO()
+        w = codecs.getwriter(encoding)(s)
+        w.write(input)
+        return s.getvalue()
+</code></pre>
+<p>Python的中文乱码问题真是一陀屎。Python社区一帮只用ASCII字符的装<a href="https://groups.google.com/group/comp.lang.python/t/ca6ade6b6f5f3052">B的老外</a>也几乎没遇到过。一点都不体贴我们CJK开发人员的艰辛。</p>
+<p>作为CPython标准发行版的内置函数：str()，理论上应该可以把任意object转换为字符串表示形式。不知道地球上除了python之外，还有什么伟大的语言，连内置函数 <em>object</em>.<strong>str</strong>() （相当于其他语言里的 <em>object</em>.toString()）都会抛出一个异常～～～～～～wtf～～～～～～～～～</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-28T00:00:00+08:00">2008-09-28</time></p>
 <p>archive</p>            </div>
@@ -995,22 +999,18 @@ CFACF72F5EB60EA15F89E3AF66732545</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/632661"  rel="bookmark" >
-              <h2 class="card-title">Python中Unicode转string绝对不会exception的方法</h2>
+            <a href="/archives/632693"  rel="bookmark" >
+              <h2 class="card-title">24小时没看cnBeta和Google Reader了</h2>
             </a>
-            <p class="card-text"><p>如果你被这个错误信息惹冒火了</p>
-<p><code>UnicodeEncodeError: 'ascii' codec can't encode character \x4b in position 0: ordinal not in range(12 ![8\)](http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif)</code></p>
-<p>可以试试这个函数：</p>
-<pre><code>def fstr(input, encoding='utf-8'):
-        &quot;&quot;&quot;Force convert &quot;&quot;&quot;
-        import cStringIO, codecs
-        s = cStringIO.StringIO()
-        w = codecs.getwriter(encoding)(s)
-        w.write(input)
-        return s.getvalue()
-</code></pre>
-<p>Python的中文乱码问题真是一陀屎。Python社区一帮只用ASCII字符的装<a href="https://groups.google.com/group/comp.lang.python/t/ca6ade6b6f5f3052">B的老外</a>也几乎没遇到过。一点都不体贴我们CJK开发人员的艰辛。</p>
-<p>作为CPython标准发行版的内置函数：str()，理论上应该可以把任意object转换为字符串表示形式。不知道地球上除了python之外，还有什么伟大的语言，连内置函数 <em>object</em>.<strong>str</strong>() （相当于其他语言里的 <em>object</em>.toString()）都会抛出一个异常～～～～～～wtf～～～～～～～～～</p></p>
+            <p class="card-text"><p>成都的雨：</p>
+<p><a href="http://picasaweb.google.com/electronixtar/DropBox?authkey=EJI6sPMp8Eo#5251090180173043922"><img alt="Chengdu rain" src="http://lh3.ggpht.com/electronixtar/SN-esojBmNI/AAAAAAAAAMI/SfP0Bg5J9Pw/s400/200809272337_412.jpg" /></a></p>
+<p>这几天在实习的公司里，做一个不大不小的项目，用到了asyncore和cx_Oracle，写了个738字节长的SQL查询语句，解决了<a href="http://initiative.yo2.cn/archives/632661">Python乱码问题</a>。虽然拖延了工期，加班了，心里还是有那么一点高兴的。哈哈～～</p>
+<p>上传图片<a href="http://picasaweb.google.com/electronixtar/">到Picasa</a>的时候，想到了。其实Picasa, Youtube, Flickr这样的网站，需求很简单：</p>
+<p>1. 满足偷 <em>铆在墙上。第九层楼道高于我的视线，所以没看见什么。在对面五层楼的护栏上，排着七盆花草。时节还没完全来到，有三盆</em> 窥和集体偷 <em>铆在墙上。第九层楼道高于我的视线，所以没看见什么。在对面五层楼的护栏上，排着七盆花草。时节还没完全来到，有三盆</em> 窥的需要。以及digg、群体讨论和炒作。<br />
+2. 满足有了数码设备，把照片、图片、音频等方便发布到网上并流畅、方便观看的需要。<br />
+3. 最后创造社区自己的价值和价值观。</p>
+<p>24小时没看cnBeta和Google Reader了。这个记录能坚持多久呢？</p>
+<p>So concentrate and WIN!</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-28T00:00:00+08:00">2008-09-28</time></p>
 <p>archive</p>            </div>
@@ -1044,6 +1044,22 @@ MD5:a3a530131d523279c3f617cafe723a85</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
+            <a href="/archives/632571"  rel="bookmark" >
+              <h2 class="card-title">极品网站。。。</h2>
+            </a>
+            <p class="card-text"><p>中国密码学会的网站可以随便进后台，哈哈</p>
+<p><a href="http://xn--fiq7vi3qbveynay21l.com/admin/MeetManage.aspx">http://xn--fiq7vi3qbveynay21l.com/admin/MeetManage.aspx</a></p>
+<p>太极品了 。大家<a href="http://www2.dormforce.net/flatgrid/viewmctalk.php?id=2650">去玩</a>吧。哈哈</p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2008-09-23T00:00:00+08:00">2008-09-23</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
             <a href="/archives/632555"  rel="bookmark" >
               <h2 class="card-title">装逼就是要这么装</h2>
             </a>
@@ -1058,22 +1074,6 @@ MD5:a3a530131d523279c3f617cafe723a85</p>
 <p>我刚刚用sbcl/emacs/slime, hunchentoot, cl-who, sqlite3, and clsql把我的blog重写了一遍。只花了我一天的时间（包括在VPN上重装Gentoo）。老子一年没有碰编程了（换专业了。）</p>
 </blockquote>
 <p>囧rz</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2008-09-23T00:00:00+08:00">2008-09-23</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
-            <a href="/archives/632571"  rel="bookmark" >
-              <h2 class="card-title">极品网站。。。</h2>
-            </a>
-            <p class="card-text"><p>中国密码学会的网站可以随便进后台，哈哈</p>
-<p><a href="http://xn--fiq7vi3qbveynay21l.com/admin/MeetManage.aspx">http://xn--fiq7vi3qbveynay21l.com/admin/MeetManage.aspx</a></p>
-<p>太极品了 。大家<a href="http://www2.dormforce.net/flatgrid/viewmctalk.php?id=2650">去玩</a>吧。哈哈</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-23T00:00:00+08:00">2008-09-23</time></p>
 <p>archive</p>            </div>
@@ -1305,11 +1305,21 @@ UNMAPPED_REMOTE_USER=est-Vista\\est
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/632209"  rel="bookmark" >
-              <h2 class="card-title">paycenter.com.cn 域名输入错误</h2>
+            <a href="/archives/632207"  rel="bookmark" >
+              <h2 class="card-title">Windows Vista/Server 2008下无法使用ISTAP的IPv6故障解决</h2>
             </a>
-            <p class="card-text"><p>解决办法：<a href="http://dcp.xinnet.com">http://dcp.xinnet.com</a></p>
-<p>万恶的新网不支持AAAA记录解析啊。。。还得自己架设一个BIND</p></p>
+            <p class="card-text"><p>大二就把IPv6的隧道弄起了，但是到大四才开始用。唉。。。</p>
+<p>使用方法：</p>
+<p><code>netsh interface ipv6 isatap set router x.x.x.x</code></p>
+<p>为什么没有效果呢？因为IP Helper服务没有启动。</p>
+<pre><code>sc config iphlpsvc start= auto
+net start iphlpsvc
+</code></pre>
+<p>好久没折腾Windows，很多troubleshooting的关键都忘记了。</p>
+<p>ps 我发现<a href="http://ipv6.google.com/">Google的IPv6首页</a>，<a href="http://ipv6.google.com/intl/en_ALL/images/logo.gif">logo</a>会跳动啊</p>
+<p><img alt="Google IPv6 Logo" src="http://ipv6.google.com/intl/en_ALL/images/logo.gif" /></p>
+<p>看不起的，我把扣下来了。IPv4应该也能看到</p>
+<p><img alt="Google IPv6 Logo" src="http://olds.blogcn.com/wp-content/uploads/74/7487/2008/09/1.gif" /></p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-12T00:00:00+08:00">2008-09-12</time></p>
 <p>archive</p>            </div>
@@ -1337,21 +1347,11 @@ UNMAPPED_REMOTE_USER=est-Vista\\est
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/632207"  rel="bookmark" >
-              <h2 class="card-title">Windows Vista/Server 2008下无法使用ISTAP的IPv6故障解决</h2>
+            <a href="/archives/632209"  rel="bookmark" >
+              <h2 class="card-title">paycenter.com.cn 域名输入错误</h2>
             </a>
-            <p class="card-text"><p>大二就把IPv6的隧道弄起了，但是到大四才开始用。唉。。。</p>
-<p>使用方法：</p>
-<p><code>netsh interface ipv6 isatap set router x.x.x.x</code></p>
-<p>为什么没有效果呢？因为IP Helper服务没有启动。</p>
-<pre><code>sc config iphlpsvc start= auto
-net start iphlpsvc
-</code></pre>
-<p>好久没折腾Windows，很多troubleshooting的关键都忘记了。</p>
-<p>ps 我发现<a href="http://ipv6.google.com/">Google的IPv6首页</a>，<a href="http://ipv6.google.com/intl/en_ALL/images/logo.gif">logo</a>会跳动啊</p>
-<p><img alt="Google IPv6 Logo" src="http://ipv6.google.com/intl/en_ALL/images/logo.gif" /></p>
-<p>看不起的，我把扣下来了。IPv4应该也能看到</p>
-<p><img alt="Google IPv6 Logo" src="http://olds.blogcn.com/wp-content/uploads/74/7487/2008/09/1.gif" /></p></p>
+            <p class="card-text"><p>解决办法：<a href="http://dcp.xinnet.com">http://dcp.xinnet.com</a></p>
+<p>万恶的新网不支持AAAA记录解析啊。。。还得自己架设一个BIND</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-12T00:00:00+08:00">2008-09-12</time></p>
 <p>archive</p>            </div>
@@ -1616,6 +1616,28 @@ http://<em>your_IP_address</em> :8888/1.asf for your LAN friends, <strong>yes</s
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
+            <a href="/archives/631352"  rel="bookmark" >
+              <h2 class="card-title">麻省理工学院 MIT 1869-1870的入学考试题（代数、算术、几何和英语）</h2>
+            </a>
+            <p class="card-text"><p>English:<br />
+<img alt="MIT 1869-1870 entrance exam English " src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/english.gif" /></p>
+<p>algebra:<br />
+<img alt="MIT 1869-1870 entrance exam algebra" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/algebra.gif" /></p>
+<p>arithmetic:<br />
+<img alt="MIT 1869-1870 entrance exam arithmetic" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/arithmetic.gif" /></p>
+<p>geometry:<br />
+<img alt="MIT 1869-1870 entrance exam geometry" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/geometry.gif" /></p>
+<p>一个叫<a href="http://pieandhammer.com/?p=65">olga</a>的挖坟党在<a href="http://libraries.mit.edu/archives/exhibits/exam/">MIT图书馆存档里</a>找到的。<a href="http://www.reddit.com/comments/6wr1l/mit_entrance_exam_18691870/">via reddit</a></p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2008-08-18T00:00:00+08:00">2008-08-18</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
             <a href="/archives/631356"  rel="bookmark" >
               <h2 class="card-title">传说中“符合RFC标准”验证电子邮件的正则表达式</h2>
             </a>
@@ -1743,28 +1765,6 @@ ff\n\015()]<em>)</em>)[\040\t]<em>)</em>(?:.[\040\t]<em>(?:([^\\x80-\xff\n\015()
 </li>
 </ol>
 <p>PuTTY是有<a href="http://rechten.uvt.nl/koops/cryptolaw/">加密技术出口限制</a>的。。。某些对美国不友好国家下载并使用PuTTY是非法的。。。</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2008-08-18T00:00:00+08:00">2008-08-18</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
-            <a href="/archives/631352"  rel="bookmark" >
-              <h2 class="card-title">麻省理工学院 MIT 1869-1870的入学考试题（代数、算术、几何和英语）</h2>
-            </a>
-            <p class="card-text"><p>English:<br />
-<img alt="MIT 1869-1870 entrance exam English " src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/english.gif" /></p>
-<p>algebra:<br />
-<img alt="MIT 1869-1870 entrance exam algebra" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/algebra.gif" /></p>
-<p>arithmetic:<br />
-<img alt="MIT 1869-1870 entrance exam arithmetic" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/arithmetic.gif" /></p>
-<p>geometry:<br />
-<img alt="MIT 1869-1870 entrance exam geometry" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/geometry.gif" /></p>
-<p>一个叫<a href="http://pieandhammer.com/?p=65">olga</a>的挖坟党在<a href="http://libraries.mit.edu/archives/exhibits/exam/">MIT图书馆存档里</a>找到的。<a href="http://www.reddit.com/comments/6wr1l/mit_entrance_exam_18691870/">via reddit</a></p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-08-18T00:00:00+08:00">2008-08-18</time></p>
 <p>archive</p>            </div>
