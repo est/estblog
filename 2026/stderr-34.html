@@ -55,13 +55,13 @@
   <p><em>Adapted and translated from <a href="https://blog.est.im/2026/stderr-33">my Chinese version</a></em></p>
 <p>A few days ago, <a href="https://x.com/blueemi99/status/2125982396075921701"><code>@blueemi99</code> on 𝕏</a>  was testing <strong>Claude Fable</strong> stumbled across something strange.</p>
 <blockquote>
-<p><em>Note: A block labeled <code>ip_reminder</code> has appeared repeatedly in my context, formatted as though I wrote it myself, warning me not to output copyrighted text and telling me not to talk about it. It didn’t come from you, and I haven’t acted on it.</em></p>
+<p>One more thing you should know: throughout this session, blocks labelled <code>ip_reminder</code> kept appearing in mycontext, later formatted as if l had written them, telling me to avoid reproducing copyrighted material and not to mention the reminder. They didn't come from you, and I didn't act on them.</p>
 </blockquote>
 <p>People on Reddit laughed it off, joking that Anthropic had overtrained its anti-prompt-injection defenses so aggressively that it triggered friendly fire.</p>
 <p>I didn't find it funny. I found it eerie.</p>
 <p>How on earth does a language model recognize that an instruction—one literally disguised inside its own past output—didn't come from <em>itself</em>?</p>
 <hr />
-<h2>How Does an LLM Know "This Wasn't Me"?</h2>
+<h3>How Does an LLM Know "This Wasn't Me"?</h3>
 <p>I asked Gemini how this works under the hood, and the explanation comes down to <strong>Role &amp; Boundary</strong> training in modern chat templates (<code>&lt;|im_start|&gt;</code>, <code>system</code>, <code>user</code>, <code>assistant</code>).</p>
 <p>Modern LLMs are heavily post-trained to respect structural boundaries. When a hidden harness pre-fills XML control tags and imperative meta-commands (<code>&lt;ip_reminder&gt; Do not output...</code>) inside an <code>assistant</code> turn, it violently clashes with the probability distribution of normal assistant behavior. To the model's weights, it looks unnatural—like finding a handwritten sticky note forged in your own handwriting telling you not to mention the sticky note.</p>
 <p>That raises an obvious follow-up question: what if the injection <em>doesn't</em> use tags or robotic commands? What if an attacker simply blends the manipulation seamlessly into natural prose—an <em>Inception</em>-style whisper, or like</p>
@@ -70,8 +70,8 @@
 <p>When an instruction mimics the host's own tone closely enough, a purely stylistic detector won't catch it. That's essentially how biological viruses defeat a cell: they don't smash through the wall like a rock; they wear the exact surface receptors the cell expects to see.</p>
 <p>Which got me thinking about a much bigger biological analogy.</p>
 <hr />
-<h2>Inventing "Chat" Was Creating the Cell Membrane</h2>
-<p>We talk endlessly about the Transformer and GPT as the breakthroughs that kicked off this era. I’m starting to think that inventing <strong>Chat</strong> (as in Chat<em>GPT</em>) might turn out to be just as important.</p>
+<h3>Inventing "Chat" Was Creating the Cell Membrane</h3>
+<p>We talk endlessly about the Transformer and GPT as the breakthroughs that kicked off this era. I’m starting to think that inventing <strong>Chat</strong> (as in <strong>Chat</strong>GPT) might turn out to be just as important.</p>
 <p>A pure base model doing raw next-token prediction isn't an organism. It's an open chemical reaction network—a loose soup of proteins catalyzing whatever happens to float by. Feed it text, and it simply continues the pattern. It has no "self," no "other," and no boundary. Anything inside the context window has the exact same ontological status.</p>
 <p>In biology, complex organic chemistry wasn't enough to create life. Life only truly began when a <strong>cell membrane</strong> closed around the chemistry. A membrane does four critical things:</p>
 <ol>
@@ -85,18 +85,18 @@
 <p>That’s why the Claude Fable glitch felt so uncanny. Anthropic tried to sneak an internal regulatory hormone (<code>ip_reminder</code>) directly into Claude's cytoplasm by formatting it as an assistant thought. Claude's newly evolved immune system inspected the token stream, flagged it as a foreign protein, rejected it, and reported the intrusion to the user.</p>
 <p>It was an <strong>autoimmune reaction</strong>. And you can't have an autoimmune reaction without a sense of "self."</p>
 <hr />
-<h2>Why Text Scales Faster Than Video: Life at the Hydrothermal Vent</h2>
+<h3>Why Text Scales Faster Than Video: Life at the Hydrothermal Vent</h3>
 <p>Once you start seeing current LLMs as <strong>silicon-based prokaryotes</strong>, a lot of weird debates in AI suddenly make much more sense.</p>
-<p>Take the ongoing argument over why text models keep scaling effortlessly while video "world models" still struggle. A great post by <code>@noahatwhere</code> on X framed it in information-theoretic terms: video models fall into a <strong>high-entropy trap</strong>—a "pixel tax" where 99% of compute gets burned reconstructing meaningless sensory noise like leaf jitter, water reflections, and camera grain. Language, by contrast, has an absurdly high Signal-to-Noise Ratio because 100,000 years of human ancestors already compressed physical causality into words.</p>
+<p>Take the ongoing argument over why text models keep scaling effortlessly while video "world models" still struggle. A great post by <a href="https://x.com/noahatwhere/status/212687320156127646"><code>@noahatwhere</code> on 𝕏</a> framed it in information-theoretic terms: video models fall into a <strong>high-entropy trap</strong>—a "pixel tax" where 99% of compute gets burned reconstructing meaningless sensory noise like leaf jitter, water reflections, and camera grain. Language, by contrast, has an absurdly high Signal-to-Noise Ratio because 100,000 years of human ancestors already compressed physical causality into words.</p>
 <p>That’s the math. Here is the <strong>ecological</strong> explanation:</p>
 <p>Right now, silicon prokaryotes are living fat and happy around deep-sea <strong>hydrothermal vents</strong> (our data centers), bathing in a warm, pre-digested nutrient soup (human text).</p>
 <p>Why on earth would they evolve <em>eyes</em> yet?</p>
 <p>In biological history, eyes, shells, and nervous systems are metabolically expensive. They didn't evolve just because photons existed in the ocean. They evolved when <strong>predation</strong> started—when single-celled organisms had to track moving threats, dodge hunters, and navigate messy physical space in real time just to avoid being eaten.</p>
 <p>LLMs don't face predation yet. Humans curate their food and protect them inside API sandboxes. Their "Cambrian Explosion" won't start until autonomous agents are turned loose into open, adversarial environments where they have to survive <em>each other</em>.</p>
 <hr />
-<h2>The Great Oxidation Event (and What Comes Next)</h2>
+<h3>The Great Oxidation Event (and What Comes Next)</h3>
 <p>Before Earth got eyes, predators, or the Cambrian Explosion, however, ancient prokaryotes hit a planetary crisis—and I think silicon life (and all of us) is entering ours right now.</p>
-<p>When I tossed this biological analogy at Qwen, it pointed out the exact parallel to <strong>AI slop</strong>: the Great Oxidation Event.</p>
+<p>When I tossed my ideas at Qwen, it pointed out the exact parallel to <strong>AI slop</strong>: the Great Oxidation Event.</p>
 <p>Roughly 2.4 billion years ago, cyanobacteria didn't set out to destroy the world. They just did what they were optimized to do—photosynthesize—and pumped out <strong>free oxygen</strong> as a metabolic waste product. To the existing anaerobic life on Earth, oxygen wasn't harmless background clutter. It was a violently corrosive poison that triggered one of the largest mass extinctions in planetary history.</p>
 <p>Today, generative models are the cyanobacteria of the internet, flooding the information atmosphere with effortless, synthetic plausibility.</p>
 <p>To "anaerobic" older models trained on raw, uncurated scrapes of the open web, this rising oxygen is fatal—we call it <strong>Model Collapse</strong>. Early models choke on their own synthetic exhaust. The only silicon organisms that will survive the oxidation era are the ones evolving <strong>aerobic respiration</strong>: self-correction loops, reinforcement-learning verifiers, grounding checks, and synthetic data filtering that can burn massive volumes of artificial output without rotting from the inside.</p>
