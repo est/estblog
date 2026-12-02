@@ -1287,67 +1287,6 @@ E0 00</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/337502"  rel="bookmark" >
-              <h2 class="card-title">Google Earth更新了，我也跟进</h2>
-            </a>
-            <p class="card-text"><p>不多说</p>
-<pre><code>1. 我用[UniExtract](http://legroom.net/software/uniextract)直接解压（先运行[Google_Earth_BZXV.exe](http://dl.google.com/earth/client/branded/redirect/Google_Earth_BZXV.exe)，然后到%temp%目录下去解压xxxxx.msi）得到绿色版Google Earth，放在`D:\Program Files\Google Earth`
-2. `Google Earth完全加载完毕后，正对的位置居然是中国，说明Google服务器根据我的IP确认了用户的地理位置
-</code></pre>
-<p><img alt="image" src="http://wpcache.yo2.cn/wp-content/uploads/74/7487/2007/08/image9.png" /><code>3.</code>程序并没有在D:\生成D:\Documents and Settings\est\Google\或者D:\Users\est\Google，说明Google Earth读取系统环境变量的这个bug被修复了。<code>4.</code>增加了<a href="http://earth.google.com/sky/skyedu.html">Sky for Google Earth</a>功能，这是最激动人心的，也就是传说中的Google Astronomy。<br />
-<img alt="image" src="http://wpcache.yo2.cn/wp-content/uploads/74/7487/2007/08/image10.png" />`</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2007-08-23T00:00:00+08:00">2007-08-23</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
-            <a href="/archives/340447"  rel="bookmark" >
-              <h2 class="card-title">用python写MIDI电子琴</h2>
-            </a>
-            <p class="card-text"><p>想起了VB时代调用 <a href="file:///C:/Windows/System32/winmm.dll">winmm.dll</a> 制作电子琴，觉得比较好玩，于是用python也写了一个电子琴的原型。有时间在用wx做个GUI吧 :)</p>
-<pre><code class="language-python">#!/usr/bin/env python
-#coding:UTF-8
-
-From ctypes import *
-import time
-
-hMidiOut=c_long() #系统给MIDI请求分配一个句柄
-dMidi=windll.winmm #调用的 winmm.dll
-dMidi.midiOutOpen(byref(hMidiOut), -1, 0,0,0) #打开一个MIDI输出设备，句柄为hMidiOut
-
-baseNote = 60 #这个应该是C调
-volume = 127 #音量最大
-channel = 0 #MIDI的第一个乐器：piano，改成9就是drums
-
-scale = (0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0)
-print scale
-for note in scale:
-# play a note
-midimsg = 0x90 + ((baseNote + note) * 0x100) + (volume * 0x10000) + channel
-rc = dMidi.midiOutShortMsg (hMidiOut, midimsg)
-time.sleep(0.25)
-# turn it off
-midimsg = 0x80 + ((baseNote + note) * 0x100) + channel
-rc = dMidi.midiOutShortMsg (hMidiOut, midimsg)
-
-dMidi.midiOutClose(hMidiOut)
-
-</code></pre></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2007-08-23T00:00:00+08:00">2007-08-23</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
             <a href="/archives/337435"  rel="bookmark" >
               <h2 class="card-title">Web2.0完全API列表</h2>
             </a>
@@ -2973,6 +2912,48 @@ dMidi.midiOutClose(hMidiOut)
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
+            <a href="/archives/340447"  rel="bookmark" >
+              <h2 class="card-title">用python写MIDI电子琴</h2>
+            </a>
+            <p class="card-text"><p>想起了VB时代调用 <a href="file:///C:/Windows/System32/winmm.dll">winmm.dll</a> 制作电子琴，觉得比较好玩，于是用python也写了一个电子琴的原型。有时间在用wx做个GUI吧 :)</p>
+<pre><code class="language-python">#!/usr/bin/env python
+#coding:UTF-8
+
+From ctypes import *
+import time
+
+hMidiOut=c_long() #系统给MIDI请求分配一个句柄
+dMidi=windll.winmm #调用的 winmm.dll
+dMidi.midiOutOpen(byref(hMidiOut), -1, 0,0,0) #打开一个MIDI输出设备，句柄为hMidiOut
+
+baseNote = 60 #这个应该是C调
+volume = 127 #音量最大
+channel = 0 #MIDI的第一个乐器：piano，改成9就是drums
+
+scale = (0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0)
+print scale
+for note in scale:
+# play a note
+midimsg = 0x90 + ((baseNote + note) * 0x100) + (volume * 0x10000) + channel
+rc = dMidi.midiOutShortMsg (hMidiOut, midimsg)
+time.sleep(0.25)
+# turn it off
+midimsg = 0x80 + ((baseNote + note) * 0x100) + channel
+rc = dMidi.midiOutShortMsg (hMidiOut, midimsg)
+
+dMidi.midiOutClose(hMidiOut)
+
+</code></pre></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2007-08-23T00:00:00+08:00">2007-08-23</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
             <a href="/archives/338830"  rel="bookmark" >
               <h2 class="card-title">在GTalk上听广播，打电话</h2>
             </a>
@@ -3020,6 +3001,25 @@ dMidi.midiOutClose(hMidiOut)
 <strong>204</strong> - WBUR 90.9 FM, Boston's NPR News Station, <a href="http://205.234.188.21/">http://205.234.188.21:80/</a></p>
 <p>To connect, type <strong>RADIO <em>number</em></strong> where <code>blogid</code>=7487 AND <em>number</em> is a station numerical ID from the list above.</p>
 <p>那么，输入 <code>Radio 电台ID</code> 就可以开始听广播玩了。</p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2007-08-23T00:00:00+08:00">2007-08-23</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
+            <a href="/archives/337502"  rel="bookmark" >
+              <h2 class="card-title">Google Earth更新了，我也跟进</h2>
+            </a>
+            <p class="card-text"><p>不多说</p>
+<pre><code>1. 我用[UniExtract](http://legroom.net/software/uniextract)直接解压（先运行[Google_Earth_BZXV.exe](http://dl.google.com/earth/client/branded/redirect/Google_Earth_BZXV.exe)，然后到%temp%目录下去解压xxxxx.msi）得到绿色版Google Earth，放在`D:\Program Files\Google Earth`
+2. `Google Earth完全加载完毕后，正对的位置居然是中国，说明Google服务器根据我的IP确认了用户的地理位置
+</code></pre>
+<p><img alt="image" src="http://wpcache.yo2.cn/wp-content/uploads/74/7487/2007/08/image9.png" /><code>3.</code>程序并没有在D:\生成D:\Documents and Settings\est\Google\或者D:\Users\est\Google，说明Google Earth读取系统环境变量的这个bug被修复了。<code>4.</code>增加了<a href="http://earth.google.com/sky/skyedu.html">Sky for Google Earth</a>功能，这是最激动人心的，也就是传说中的Google Astronomy。<br />
+<img alt="image" src="http://wpcache.yo2.cn/wp-content/uploads/74/7487/2007/08/image10.png" />`</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2007-08-23T00:00:00+08:00">2007-08-23</time></p>
 <p>archive</p>            </div>
@@ -3146,23 +3146,6 @@ X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6000.16480</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/262082"  rel="bookmark" >
-              <h2 class="card-title">Ubuntu上漫画了</h2>
-            </a>
-            <p class="card-text"><p><a href="http://ubuntudaily.com/wp-content/uploads/1185408112656.jpg"><img alt="" src="http://ubuntudaily.com/wp-content/uploads/1185408112656.jpg" /></a></p>
-<p>Ubuntu 在漫画 Marvel Comic Mighty Avengers 的第四版中出现了。</p>
-<p>可以看到启动管理器GRUB里的内核列表，还有一个戏剧性的“Access Denied”消息。</p>
-<p>通常这种情况可以通过Recovery Mode进入root的shell来恢复系统</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2007-07-27T00:00:00+08:00">2007-07-27</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
             <a href="/archives/261743"  rel="bookmark" >
               <h2 class="card-title">IE7不经提示关闭浏览器窗口的Javascript</h2>
             </a>
@@ -3184,20 +3167,15 @@ X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6000.16480</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/256271"  rel="bookmark" >
-              <h2 class="card-title">破解X-文件锁</h2>
+            <a href="/archives/262082"  rel="bookmark" >
+              <h2 class="card-title">Ubuntu上漫画了</h2>
             </a>
-            <p class="card-text"><p>听朋友介绍<a href="http://www.unnoo.com/">大成天下</a>这公司有<a href="http://www.xfocus.net/">安焦</a>、<a href="http://groups.google.com/group/ph4nt0m/">幻影</a>的背景，技术实力不错，于是去他们的论坛溜达了一转，发现了一个 <a href="http://bbs.dswlab.com/thread-8-1-1.html">X-文件锁</a>，貌似不错的样子，试了下，恩，果然不错，1分钟不到就被我破解了……</p>
-<p>下载<a href="http://wap.chinaz.com/x/xlock/UND-v1.0.0-Setup.exe">UND-v1.0.0-Setup.exe</a>（758KB，Null的安装包），解压得到2个文件，UndMaker.exe和UndViewer.exe。使用UndMaker.exe，打开了一个Word97-Word2003兼容格式保存的 1.doc （26KB） 文件，内容为 test，设定了一些加密，密码为123，只能看3次。点 确定 制作出来了一个 1.und（12K），用 UndViewer.exe 打开，显示出了Word的内容，是个很 白 的窗口。点击右键，突然消失，因该是被屏蔽了。用 Spy4win附带的IE查看工具，晕，源码出来了。</p>
-<p><img alt="1" src="http://image-001.yo2cdn.com/wp-content/uploads/74/7487/2007/07/1.jpg" /></p>
-<p>原来破解 X-文件锁 这么简单。-_-!</p>
-<p>仔细研究了下 X-文件锁加密和解密的原理，是先把Office的文件转换成 *.mht 格式，加密后保存为und格式，查看器就是一个exe，内嵌一个 WEBBROWSER，用于打开这个und格式。那么我们完全可以找到mht的在磁盘上的缓存位置。</p>
-<p>打开 FileMon，发现了文件保存的地方：C:\Windows\undat\ 。注意直接用资源管理器访问这个文件会受到 UndView.exe 的拦截并造成 explorer 的假死，正确的做法是用IceSword杀掉UndViewer.exe再慢慢打开这个 *.mht 欣赏……</p>
-<p>好了，可怜的 X-文件锁 被我们完全破解了。</p>
-<p>ps 我不是故意的……</p>
-<p>ps 最后发现国内n多黑站到处转载这篇文章，我晕啊，最先是 鬼仔's blog，然后是……不说了 <a href="http://www.google.cn/search?q=x%E6%96%87%E4%BB%B6%E9%94%81+%E7%A0%B4%E8%A7%A3">http://www.google.cn/search?q=x%E6%96%87%E4%BB%B6%E9%94%81+%E7%A0%B4%E8%A7%A3</a></p></p>
+            <p class="card-text"><p><a href="http://ubuntudaily.com/wp-content/uploads/1185408112656.jpg"><img alt="" src="http://ubuntudaily.com/wp-content/uploads/1185408112656.jpg" /></a></p>
+<p>Ubuntu 在漫画 Marvel Comic Mighty Avengers 的第四版中出现了。</p>
+<p>可以看到启动管理器GRUB里的内核列表，还有一个戏剧性的“Access Denied”消息。</p>
+<p>通常这种情况可以通过Recovery Mode进入root的shell来恢复系统</p></p>
             <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2007-07-24T00:00:00+08:00">2007-07-24</time></p>
+              <p>Posted <time datetime="2007-07-27T00:00:00+08:00">2007-07-27</time></p>
 <p>archive</p>            </div>
           </article>
         </div>
@@ -3215,6 +3193,28 @@ X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6000.16480</p>
 <p>est的blog是全球最无聊的博客，目前每天访问量高于10个IP，访问量也算得上是全球最低。</p>
 <p>观察人士认为，est的blog宣布不加入，将不会影响奥运报道联盟覆盖范围及影响力的提升，尤其是在地域、领域覆盖上将更加全面和完善。在北京2008奥运会召开之际，相对于单一的个人博客网站，不会给广告主以任何的吸引力。</p>
 <p><a href="http://forum.techweb.com.cn/viewthread.php?tid=159328">TechWeb论坛上</a>有人恶搞了，所以俺也跟着恶搞一个，纯粹恶搞，某些事情已经到了可以恶搞的地步了，所以来模仿恶搞一下。其实，偶觉得，如果有视频作者可以把这些所有的新闻都恶搞一下，应该很好玩吧。</p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2007-07-24T00:00:00+08:00">2007-07-24</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
+            <a href="/archives/256271"  rel="bookmark" >
+              <h2 class="card-title">破解X-文件锁</h2>
+            </a>
+            <p class="card-text"><p>听朋友介绍<a href="http://www.unnoo.com/">大成天下</a>这公司有<a href="http://www.xfocus.net/">安焦</a>、<a href="http://groups.google.com/group/ph4nt0m/">幻影</a>的背景，技术实力不错，于是去他们的论坛溜达了一转，发现了一个 <a href="http://bbs.dswlab.com/thread-8-1-1.html">X-文件锁</a>，貌似不错的样子，试了下，恩，果然不错，1分钟不到就被我破解了……</p>
+<p>下载<a href="http://wap.chinaz.com/x/xlock/UND-v1.0.0-Setup.exe">UND-v1.0.0-Setup.exe</a>（758KB，Null的安装包），解压得到2个文件，UndMaker.exe和UndViewer.exe。使用UndMaker.exe，打开了一个Word97-Word2003兼容格式保存的 1.doc （26KB） 文件，内容为 test，设定了一些加密，密码为123，只能看3次。点 确定 制作出来了一个 1.und（12K），用 UndViewer.exe 打开，显示出了Word的内容，是个很 白 的窗口。点击右键，突然消失，因该是被屏蔽了。用 Spy4win附带的IE查看工具，晕，源码出来了。</p>
+<p><img alt="1" src="http://image-001.yo2cdn.com/wp-content/uploads/74/7487/2007/07/1.jpg" /></p>
+<p>原来破解 X-文件锁 这么简单。-_-!</p>
+<p>仔细研究了下 X-文件锁加密和解密的原理，是先把Office的文件转换成 *.mht 格式，加密后保存为und格式，查看器就是一个exe，内嵌一个 WEBBROWSER，用于打开这个und格式。那么我们完全可以找到mht的在磁盘上的缓存位置。</p>
+<p>打开 FileMon，发现了文件保存的地方：C:\Windows\undat\ 。注意直接用资源管理器访问这个文件会受到 UndView.exe 的拦截并造成 explorer 的假死，正确的做法是用IceSword杀掉UndViewer.exe再慢慢打开这个 *.mht 欣赏……</p>
+<p>好了，可怜的 X-文件锁 被我们完全破解了。</p>
+<p>ps 我不是故意的……</p>
+<p>ps 最后发现国内n多黑站到处转载这篇文章，我晕啊，最先是 鬼仔's blog，然后是……不说了 <a href="http://www.google.cn/search?q=x%E6%96%87%E4%BB%B6%E9%94%81+%E7%A0%B4%E8%A7%A3">http://www.google.cn/search?q=x%E6%96%87%E4%BB%B6%E9%94%81+%E7%A0%B4%E8%A7%A3</a></p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2007-07-24T00:00:00+08:00">2007-07-24</time></p>
 <p>archive</p>            </div>
@@ -4464,6 +4464,51 @@ It has powerful features such as "Glob-style pattern matching", "Scan selection 
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
+            <a href="/archives/251544"  rel="bookmark" >
+              <h2 class="card-title">命令行字体注册工具RegFont.vbs v1.0 [2007-5-7]</h2>
+            </a>
+            <p class="card-text"><p>运行环境：WinNT/Win2K/WinXP/Win2003<br />
++ 使用方法：命令行输入RegFont.vbs 字体文件名回车即可。(例如：RegFont.vbs FZ.TTF)程序<br />
+会自动移动FZ.TTF到系统的FONTS目录，并对字体进行注册，完成后即可<br />
+使用该字体。也可以在windows里头直接将某个TTF托拽到REGFONT进行注册。</p>
+<p>regfont xx.ttf 复制xx.ttf并注册<br />
+regfont xx.ttf /m 移动xx.ttf并注册<br />
+补充：<br />
+regfont xx.ttf /i 安装xx.ttf不复制，仅用快捷方式安装<br />
+regfont xx.ttf /r 安装xx.ttf，仅对本次会话有效，重启后注销。</p>
+<p>�</p>
+<pre><code>Set objShell=CreateObject(&quot;Shell.Application&quot;)
+Set objWSH=CreateObject(&quot;WScript.Shell&quot;)
+Set objFSO=CreateObject(&quot;Scripting.FileSystemObject&quot;)
+Set argv=WScript.Arguments
+set objFsoFontFile=objFSO.GetFile(argv(0))
+Set objFontFile=objShell.NameSpace(CStr(objFsoFontFile.ParentFolder)).ParseName(objFsoFontFile.Name)
+Set objSysFontsDir=objShell.NameSpace(&quot;shell:fonts&quot;)
+
+If argv.Length=1 Then
+    Call objSysFontsDir.CopyHere(objFontFile)
+ElseIf argv(1)=&quot;/i&quot; Then
+    strFontTitle=objCurrDir.GetDetailsOf(objFontFile,21)  '这个地方调用explorer获得字体标题，非Vista可能不是21
+    Call objWSH.RegWrite(&quot;HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts\&quot; &amp; strFontTitle &amp; &quot; (TrueType)&quot;,objFontFile.Path)
+    '需要重启才能生效，vbs无法调用API，sigh～～或许rundll32可以？
+ElseIf argv(1)=&quot;/m&quot; Then
+    objSysFontsDir.MoveHere(objFontFile)
+ElseIf argv(1)=&quot;/r&quot; Then
+    WScript.Echo &quot;Not implemented&quot;
+Else
+    WScript.Echo &quot;RegFont.vbs V1.0&quot;
+End If
+</code></pre></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2007-05-07T00:00:00+08:00">2007-05-07</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
             <a href="/archives/251545"  rel="bookmark" >
               <h2 class="card-title">【原】StarDict 2.4.8 绿色精简便携版 for Win32/Windows ，免GTK</h2>
             </a>
@@ -4528,65 +4573,33 @@ lib\pango\1.5.0\modules\pango-basic-win32.dll</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/251544"  rel="bookmark" >
-              <h2 class="card-title">命令行字体注册工具RegFont.vbs v1.0 [2007-5-7]</h2>
+            <a href="/archives/251173"  rel="bookmark" >
+              <h2 class="card-title">Pandora gone</h2>
             </a>
-            <p class="card-text"><p>运行环境：WinNT/Win2K/WinXP/Win2003<br />
-+ 使用方法：命令行输入RegFont.vbs 字体文件名回车即可。(例如：RegFont.vbs FZ.TTF)程序<br />
-会自动移动FZ.TTF到系统的FONTS目录，并对字体进行注册，完成后即可<br />
-使用该字体。也可以在windows里头直接将某个TTF托拽到REGFONT进行注册。</p>
-<p>regfont xx.ttf 复制xx.ttf并注册<br />
-regfont xx.ttf /m 移动xx.ttf并注册<br />
-补充：<br />
-regfont xx.ttf /i 安装xx.ttf不复制，仅用快捷方式安装<br />
-regfont xx.ttf /r 安装xx.ttf，仅对本次会话有效，重启后注销。</p>
-<p>�</p>
-<pre><code>Set objShell=CreateObject(&quot;Shell.Application&quot;)
-Set objWSH=CreateObject(&quot;WScript.Shell&quot;)
-Set objFSO=CreateObject(&quot;Scripting.FileSystemObject&quot;)
-Set argv=WScript.Arguments
-set objFsoFontFile=objFSO.GetFile(argv(0))
-Set objFontFile=objShell.NameSpace(CStr(objFsoFontFile.ParentFolder)).ParseName(objFsoFontFile.Name)
-Set objSysFontsDir=objShell.NameSpace(&quot;shell:fonts&quot;)
-
-If argv.Length=1 Then
-    Call objSysFontsDir.CopyHere(objFontFile)
-ElseIf argv(1)=&quot;/i&quot; Then
-    strFontTitle=objCurrDir.GetDetailsOf(objFontFile,21)  '这个地方调用explorer获得字体标题，非Vista可能不是21
-    Call objWSH.RegWrite(&quot;HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts\&quot; &amp; strFontTitle &amp; &quot; (TrueType)&quot;,objFontFile.Path)
-    '需要重启才能生效，vbs无法调用API，sigh～～或许rundll32可以？
-ElseIf argv(1)=&quot;/m&quot; Then
-    objSysFontsDir.MoveHere(objFontFile)
-ElseIf argv(1)=&quot;/r&quot; Then
-    WScript.Echo &quot;Not implemented&quot;
-Else
-    WScript.Echo &quot;RegFont.vbs V1.0&quot;
-End If
-</code></pre></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2007-05-07T00:00:00+08:00">2007-05-07</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
-            <a href="/archives/251172"  rel="bookmark" >
-              <h2 class="card-title">Launch two GTalk at once</h2>
-            </a>
-            <p class="card-text"><p>Just try this command-line parameter:</p>
-<p>googletalk.exe /nomutex</p>
-<p>It's cool, isn't it?</p>
-<p>Also there is a very interesting post on <a href="http://www.neowin.net/forum">NeoWin.net</a> on <a href="http://www.neowin.net/forum/index.php?showtopic=364401">how to do conference calling with GTalk</a>, It's a chain relay trick.</p>
-<blockquote>
-<p>How to conference call:<br />
- Open up a copy of google talk on all computers with which you wish to conference. After one copy is opened make a new shortcut for google talk but at the end of it add /nomutex. If you installed it to the default folder then your shortcut should read “C:\Program Files\Google\Google Talk\googletalk.exe” /nomutex. Open 2 instances of the software on every user’s computer. After this start a chain: User 1 should connect on one instance to user 2. User 2 will connect on his second instance to user 3. User 3 will connect using his second instance back to user 1. With this chain everyone is connected to everyone.<br />
- Possible problems: Google will try to connect you with others on the same instance. To fix this just open a new instance. It seems that google will try to take calls on the newest IM client.<br />
- Note: You can also make a conference call with more people, just have need to have one less instance than the amount of people that exist.<br />
-<a href="http://www.fluxiontech.com/?p=64">http://www.fluxiontech.com/?p=64</a></p>
-</blockquote></p>
+            <p class="card-text"><p>Dear Pandora Visitor,</p>
+<p>We are deeply, deeply sorry to say that due to licensing constraints, we can<br />
+no longer allow access to Pandora for most listeners located outside of the U.S.<br />
+We will continue to work diligently to realize the vision of a truly global<br />
+Pandora, but for the time being we are required to restrict its use. We are very<br />
+sad to have to do this, but there is no other alternative.</p>
+<p>We believe that you are in China (your IP address appears to be<br />
+211.95.166.57). If you believe we have made a mistake, we apologize and ask<br />
+that you please contact us at</p>
+<p>pandora-support@pandora.com</p>
+<p>If you are a paid subscriber, please contact us at</p>
+<p>pandora-support@pandora.com<br />
+and we will issue a pro-rated refund to the credit card you used to sign up. If<br />
+you have been using Pandora, we will keep a record of your existing stations and<br />
+bookmarked artists and songs, so that when we are able to launch in your<br />
+country, they will be waiting for you.</p>
+<p>We will be notifying listeners as licensing agreements are established in<br />
+individual countries. If you would like to be notified by email when Pandora is<br />
+available in your country, please enter your email address below. The pace of<br />
+global licensing is hard to predict, but we have the ultimate goal of being able<br />
+to offer our service everywhere.</p>
+<p>We share your disappointment and greatly appreciate your understanding.</p>
+<p>Sincerely,</p>
+<p>Tim Westergren</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2007-05-05T00:00:00+08:00">2007-05-05</time></p>
 <p>archive</p>            </div>
@@ -4624,33 +4637,20 @@ End If
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/251173"  rel="bookmark" >
-              <h2 class="card-title">Pandora gone</h2>
+            <a href="/archives/251172"  rel="bookmark" >
+              <h2 class="card-title">Launch two GTalk at once</h2>
             </a>
-            <p class="card-text"><p>Dear Pandora Visitor,</p>
-<p>We are deeply, deeply sorry to say that due to licensing constraints, we can<br />
-no longer allow access to Pandora for most listeners located outside of the U.S.<br />
-We will continue to work diligently to realize the vision of a truly global<br />
-Pandora, but for the time being we are required to restrict its use. We are very<br />
-sad to have to do this, but there is no other alternative.</p>
-<p>We believe that you are in China (your IP address appears to be<br />
-211.95.166.57). If you believe we have made a mistake, we apologize and ask<br />
-that you please contact us at</p>
-<p>pandora-support@pandora.com</p>
-<p>If you are a paid subscriber, please contact us at</p>
-<p>pandora-support@pandora.com<br />
-and we will issue a pro-rated refund to the credit card you used to sign up. If<br />
-you have been using Pandora, we will keep a record of your existing stations and<br />
-bookmarked artists and songs, so that when we are able to launch in your<br />
-country, they will be waiting for you.</p>
-<p>We will be notifying listeners as licensing agreements are established in<br />
-individual countries. If you would like to be notified by email when Pandora is<br />
-available in your country, please enter your email address below. The pace of<br />
-global licensing is hard to predict, but we have the ultimate goal of being able<br />
-to offer our service everywhere.</p>
-<p>We share your disappointment and greatly appreciate your understanding.</p>
-<p>Sincerely,</p>
-<p>Tim Westergren</p></p>
+            <p class="card-text"><p>Just try this command-line parameter:</p>
+<p>googletalk.exe /nomutex</p>
+<p>It's cool, isn't it?</p>
+<p>Also there is a very interesting post on <a href="http://www.neowin.net/forum">NeoWin.net</a> on <a href="http://www.neowin.net/forum/index.php?showtopic=364401">how to do conference calling with GTalk</a>, It's a chain relay trick.</p>
+<blockquote>
+<p>How to conference call:<br />
+ Open up a copy of google talk on all computers with which you wish to conference. After one copy is opened make a new shortcut for google talk but at the end of it add /nomutex. If you installed it to the default folder then your shortcut should read “C:\Program Files\Google\Google Talk\googletalk.exe” /nomutex. Open 2 instances of the software on every user’s computer. After this start a chain: User 1 should connect on one instance to user 2. User 2 will connect on his second instance to user 3. User 3 will connect using his second instance back to user 1. With this chain everyone is connected to everyone.<br />
+ Possible problems: Google will try to connect you with others on the same instance. To fix this just open a new instance. It seems that google will try to take calls on the newest IM client.<br />
+ Note: You can also make a conference call with more people, just have need to have one less instance than the amount of people that exist.<br />
+<a href="http://www.fluxiontech.com/?p=64">http://www.fluxiontech.com/?p=64</a></p>
+</blockquote></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2007-05-05T00:00:00+08:00">2007-05-05</time></p>
 <p>archive</p>            </div>
