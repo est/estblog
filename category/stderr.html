@@ -55,7 +55,7 @@
         <div class="card blog-card">
           <article class="card-body">
             <a href="/2026/stderr-34"  rel="bookmark" >
-              <h2 class="card-title">The Dawn of Silicon-Based Prokaryotic Life</h2>
+              <h2 class="card-title">LLMs are prokaryotes: AI slop as the Great Oxidation Event</h2>
             </a>
             <p class="card-text"><p><em>Adapted and translated from <a href="https://blog.est.im/2026/stderr-33">my Chinese version</a></em></p>
 <p>A few days ago, <a href="https://x.com/blueemi99/status/2125982396075921701"><code>@blueemi99</code> on 𝕏</a>  was testing <strong>Claude Fable</strong> stumbled across something strange.</p>
@@ -67,7 +67,7 @@
 <p>How on earth does a language model recognize that an instruction—one literally disguised inside its own past output—didn't come from <em>itself</em>?</p>
 <hr />
 <h3>How Does an LLM Know "This Wasn't Me"?</h3>
-<p>I asked Gemini how this works under the hood, and the explanation comes down to <strong>Role &amp; Boundary</strong> training in modern chat templates (<code>&lt;|im_start|&gt;</code>, <code>system</code>, <code>user</code>, <code>assistant</code>).</p>
+<p>I did some research how this works under the hood, and the explanation comes down to <strong>Role &amp; Boundary</strong> training in modern chat templates (<code>&lt;|im_start|&gt;</code>, <code>system</code>, <code>user</code>, <code>assistant</code>).</p>
 <p>Modern LLMs are heavily post-trained to respect structural boundaries. When a hidden harness pre-fills XML control tags and imperative meta-commands (<code>&lt;ip_reminder&gt; Do not output...</code>) inside an <code>assistant</code> turn, it violently clashes with the probability distribution of normal assistant behavior. To the model's weights, it looks unnatural—like finding a handwritten sticky note forged in your own handwriting telling you not to mention the sticky note.</p>
 <p>That raises an obvious follow-up question: what if the injection <em>doesn't</em> use tags or robotic commands? What if an attacker simply blends the manipulation seamlessly into natural prose—an <em>Inception</em>-style whisper, or like</p>
 <p><img alt="" src="/images/2026/stderr-33.01.avif" /></p>
