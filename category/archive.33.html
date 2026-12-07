@@ -956,32 +956,6 @@ CFACF72F5EB60EA15F89E3AF66732545</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/632661"  rel="bookmark" >
-              <h2 class="card-title">Python中Unicode转string绝对不会exception的方法</h2>
-            </a>
-            <p class="card-text"><p>如果你被这个错误信息惹冒火了</p>
-<p><code>UnicodeEncodeError: 'ascii' codec can't encode character \x4b in position 0: ordinal not in range(12 ![8\)](http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif)</code></p>
-<p>可以试试这个函数：</p>
-<pre><code>def fstr(input, encoding='utf-8'):
-        &quot;&quot;&quot;Force convert &quot;&quot;&quot;
-        import cStringIO, codecs
-        s = cStringIO.StringIO()
-        w = codecs.getwriter(encoding)(s)
-        w.write(input)
-        return s.getvalue()
-</code></pre>
-<p>Python的中文乱码问题真是一陀屎。Python社区一帮只用ASCII字符的装<a href="https://groups.google.com/group/comp.lang.python/t/ca6ade6b6f5f3052">B的老外</a>也几乎没遇到过。一点都不体贴我们CJK开发人员的艰辛。</p>
-<p>作为CPython标准发行版的内置函数：str()，理论上应该可以把任意object转换为字符串表示形式。不知道地球上除了python之外，还有什么伟大的语言，连内置函数 <em>object</em>.<strong>str</strong>() （相当于其他语言里的 <em>object</em>.toString()）都会抛出一个异常～～～～～～wtf～～～～～～～～～</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2008-09-28T00:00:00+08:00">2008-09-28</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
             <a href="/archives/632662"  rel="bookmark" >
               <h2 class="card-title">同步ID的两种模型</h2>
             </a>
@@ -1011,6 +985,32 @@ CFACF72F5EB60EA15F89E3AF66732545</p>
 3. 最后创造社区自己的价值和价值观。</p>
 <p>24小时没看cnBeta和Google Reader了。这个记录能坚持多久呢？</p>
 <p>So concentrate and WIN!</p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2008-09-28T00:00:00+08:00">2008-09-28</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
+            <a href="/archives/632661"  rel="bookmark" >
+              <h2 class="card-title">Python中Unicode转string绝对不会exception的方法</h2>
+            </a>
+            <p class="card-text"><p>如果你被这个错误信息惹冒火了</p>
+<p><code>UnicodeEncodeError: 'ascii' codec can't encode character \x4b in position 0: ordinal not in range(12 ![8\)](http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif)</code></p>
+<p>可以试试这个函数：</p>
+<pre><code>def fstr(input, encoding='utf-8'):
+        &quot;&quot;&quot;Force convert &quot;&quot;&quot;
+        import cStringIO, codecs
+        s = cStringIO.StringIO()
+        w = codecs.getwriter(encoding)(s)
+        w.write(input)
+        return s.getvalue()
+</code></pre>
+<p>Python的中文乱码问题真是一陀屎。Python社区一帮只用ASCII字符的装<a href="https://groups.google.com/group/comp.lang.python/t/ca6ade6b6f5f3052">B的老外</a>也几乎没遇到过。一点都不体贴我们CJK开发人员的艰辛。</p>
+<p>作为CPython标准发行版的内置函数：str()，理论上应该可以把任意object转换为字符串表示形式。不知道地球上除了python之外，还有什么伟大的语言，连内置函数 <em>object</em>.<strong>str</strong>() （相当于其他语言里的 <em>object</em>.toString()）都会抛出一个异常～～～～～～wtf～～～～～～～～～</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-09-28T00:00:00+08:00">2008-09-28</time></p>
 <p>archive</p>            </div>
@@ -1616,22 +1616,18 @@ http://<em>your_IP_address</em> :8888/1.asf for your LAN friends, <strong>yes</s
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/631355"  rel="bookmark" >
-              <h2 class="card-title">PuTTY的缺陷</h2>
+            <a href="/archives/631352"  rel="bookmark" >
+              <h2 class="card-title">麻省理工学院 MIT 1869-1870的入学考试题（代数、算术、几何和英语）</h2>
             </a>
-            <p class="card-text"><ol>
-<li>tab等界面支持<ol start="2">
-<li>标准PKCS(RSA)的公钥/密钥，而不是.ppk格式的。例如<a href="http://www.joebar.ch/puttysc/">putty sc</a>？</li>
-<li>缩小到Tray，整合MyEnTunnel算了</li>
-<li>把配置文件保存到当前.putty目录或者.ini文件，而不是注册表。<a href="http://socialistsushi.com/2005/11/17/portaputty">portaputty</a>实现了这一功能</li>
-<li>PuTTY里你是怎么传文件的？本机建立个HTTP然后远程wget？为什么PuTTY不直接支持SecureCRT里的Zmodem：直接输入rz和sz命令就传文件，多爽。其实ZModerm也不爽。没法传文件夹。还是FTPRush基于SSHv1/v2的sftp爽。就是速度慢了点</li>
-<li>CJK的更好支持，例如<a href="http://yawiki.org/proc/yawiki.org/proc/http://ntu.csie.org/~piaip/pietty/">pietty</a></li>
-<li>连接串口？囧代替超级终端。。其实Window Mobile上的<a href="http://www.pocketputty.net/">pocketputty</a>就做得非常好。支持COM/RAW Socket/SSH/Telnet/RLogin多种协议</li>
-<li>保存登录密码？</li>
-</ol>
-</li>
-</ol>
-<p>PuTTY是有<a href="http://rechten.uvt.nl/koops/cryptolaw/">加密技术出口限制</a>的。。。某些对美国不友好国家下载并使用PuTTY是非法的。。。</p></p>
+            <p class="card-text"><p>English:<br />
+<img alt="MIT 1869-1870 entrance exam English " src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/english.gif" /></p>
+<p>algebra:<br />
+<img alt="MIT 1869-1870 entrance exam algebra" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/algebra.gif" /></p>
+<p>arithmetic:<br />
+<img alt="MIT 1869-1870 entrance exam arithmetic" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/arithmetic.gif" /></p>
+<p>geometry:<br />
+<img alt="MIT 1869-1870 entrance exam geometry" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/geometry.gif" /></p>
+<p>一个叫<a href="http://pieandhammer.com/?p=65">olga</a>的挖坟党在<a href="http://libraries.mit.edu/archives/exhibits/exam/">MIT图书馆存档里</a>找到的。<a href="http://www.reddit.com/comments/6wr1l/mit_entrance_exam_18691870/">via reddit</a></p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-08-18T00:00:00+08:00">2008-08-18</time></p>
 <p>archive</p>            </div>
@@ -1753,18 +1749,22 @@ ff\n\015()]<em>)</em>)[\040\t]<em>)</em>(?:.[\040\t]<em>(?:([^\\x80-\xff\n\015()
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/631352"  rel="bookmark" >
-              <h2 class="card-title">麻省理工学院 MIT 1869-1870的入学考试题（代数、算术、几何和英语）</h2>
+            <a href="/archives/631355"  rel="bookmark" >
+              <h2 class="card-title">PuTTY的缺陷</h2>
             </a>
-            <p class="card-text"><p>English:<br />
-<img alt="MIT 1869-1870 entrance exam English " src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/english.gif" /></p>
-<p>algebra:<br />
-<img alt="MIT 1869-1870 entrance exam algebra" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/algebra.gif" /></p>
-<p>arithmetic:<br />
-<img alt="MIT 1869-1870 entrance exam arithmetic" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/arithmetic.gif" /></p>
-<p>geometry:<br />
-<img alt="MIT 1869-1870 entrance exam geometry" src="http://pieandhammer.com/wp/wp-content/uploads/2007/09/geometry.gif" /></p>
-<p>一个叫<a href="http://pieandhammer.com/?p=65">olga</a>的挖坟党在<a href="http://libraries.mit.edu/archives/exhibits/exam/">MIT图书馆存档里</a>找到的。<a href="http://www.reddit.com/comments/6wr1l/mit_entrance_exam_18691870/">via reddit</a></p></p>
+            <p class="card-text"><ol>
+<li>tab等界面支持<ol start="2">
+<li>标准PKCS(RSA)的公钥/密钥，而不是.ppk格式的。例如<a href="http://www.joebar.ch/puttysc/">putty sc</a>？</li>
+<li>缩小到Tray，整合MyEnTunnel算了</li>
+<li>把配置文件保存到当前.putty目录或者.ini文件，而不是注册表。<a href="http://socialistsushi.com/2005/11/17/portaputty">portaputty</a>实现了这一功能</li>
+<li>PuTTY里你是怎么传文件的？本机建立个HTTP然后远程wget？为什么PuTTY不直接支持SecureCRT里的Zmodem：直接输入rz和sz命令就传文件，多爽。其实ZModerm也不爽。没法传文件夹。还是FTPRush基于SSHv1/v2的sftp爽。就是速度慢了点</li>
+<li>CJK的更好支持，例如<a href="http://yawiki.org/proc/yawiki.org/proc/http://ntu.csie.org/~piaip/pietty/">pietty</a></li>
+<li>连接串口？囧代替超级终端。。其实Window Mobile上的<a href="http://www.pocketputty.net/">pocketputty</a>就做得非常好。支持COM/RAW Socket/SSH/Telnet/RLogin多种协议</li>
+<li>保存登录密码？</li>
+</ol>
+</li>
+</ol>
+<p>PuTTY是有<a href="http://rechten.uvt.nl/koops/cryptolaw/">加密技术出口限制</a>的。。。某些对美国不友好国家下载并使用PuTTY是非法的。。。</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-08-18T00:00:00+08:00">2008-08-18</time></p>
 <p>archive</p>            </div>
