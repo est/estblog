@@ -71,8 +71,7 @@
 <th>日期 Dates</th>
 <th style="text-align: right;">语言 Lang</th>
 <th style="text-align: right;">★</th>
-<th>中文说明</th>
-<th>English description</th>
+<th>说明 Description</th>
 </tr>
 </thead>
 <tbody>
@@ -81,216 +80,189 @@
 <td>11-15 → 11-28</td>
 <td style="text-align: right;">Shell / C</td>
 <td style="text-align: right;">0</td>
-<td>tc-bpf 小程序：在 <code>clsact</code> 钩子改写 WG 报文头 4 字节并可选填充握手包，对端对称还原，不改内核模块（Linux 6.6+）。</td>
-<td>tc-bpf utility that obfuscates WG's 4-byte message header at the <code>clsact</code> hook (plus optional handshake padding), reversed by the peer; no kernel-module changes (Linux 6.6+).</td>
+<td>tc-bpf 小程序：在 <code>clsact</code> 钩子改写 WG 报文头 4 字节并可选填充握手包，对端对称还原，不改内核模块（Linux 6.6+）。<br>tc-bpf utility that obfuscates WG's 4-byte message header at the <code>clsact</code> hook (plus optional handshake padding), reversed by the peer; no kernel-module changes (Linux 6.6+).</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/qk">qk</a>（queqiao-k）</td>
 <td>11-12 → 11-13</td>
 <td style="text-align: right;">C</td>
 <td style="text-align: right;">0</td>
-<td>把 Queqiao 的拥塞控制策略搬进内核 eBPF <code>struct_ops</code> 的研究原型，面向高丢包、长 RTT 链路；明确非生产可用。</td>
-<td>Research prototype moving Queqiao's congestion-control policy into kernel eBPF <code>struct_ops</code> for high-loss, long-RTT paths; explicitly not production-ready.</td>
+<td>把 Queqiao 的拥塞控制策略搬进内核 eBPF <code>struct_ops</code> 的研究原型，面向高丢包、长 RTT 链路；明确非生产可用。<br>Research prototype moving Queqiao's congestion-control policy into kernel eBPF <code>struct_ops</code> for high-loss, long-RTT paths; explicitly not production-ready.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/PinkEyeballs">PinkEyeballs</a></td>
 <td>11-15 → 11-21</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">0</td>
-<td>RFC 8305 Happy Eyeballs 的“粉色”实现：并发询问多个 DNS 解析器，打印全部地址或对各地址 TCP/TLS 握手计时；无第三方依赖。</td>
-<td>A “pink” take on RFC 8305 Happy Eyeballs: queries several resolvers in parallel, then prints every address or times TCP/TLS handshakes to each; no runtime dependencies.</td>
+<td>RFC 8305 Happy Eyeballs 的“粉色”实现：并发询问多个 DNS 解析器，打印全部地址或对各地址 TCP/TLS 握手计时；无第三方依赖。<br>A “pink” take on RFC 8305 Happy Eyeballs: queries several resolvers in parallel, then prints every address or times TCP/TLS handshakes to each; no runtime dependencies.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/mtapy">mtapy</a></td>
 <td>01-08 → 01-08</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">10</td>
-<td>互传联盟（MTA）文件传输协议的 Python 3 实现（参考 CatShare），让 macOS 桌面与小米/OPPO/vivo 等安卓手机互传文件；目前wifi direct 卡住了。</td>
-<td>Python 3 implementation of the Mutual Transmission Alliance (MTA) file-transfer protocol (after CatShare), letting a macOS desktop receive files from Xiaomi/OPPO/vivo/Android phones;</td>
+<td>互传联盟（MTA）文件传输协议的 Python 3 实现（参考 CatShare），让 macOS 桌面与小米/OPPO/vivo 等安卓手机互传文件；目前wifi direct 卡住了。<br>Python 3 implementation of the Mutual Transmission Alliance (MTA) file-transfer protocol (after CatShare), letting a macOS desktop receive files from Xiaomi/OPPO/vivo/Android phones;</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/via-cf">via-cf</a></td>
 <td>11-04 → 11-04</td>
 <td style="text-align: right;">Shell</td>
 <td style="text-align: right;">0</td>
-<td>让单个进程的出站流量走 Cloudflare WARP（内核 WireGuard），无需 cloudflared 或用户态守护进程，适合内存紧张的廉价 VPS。</td>
-<td>Shell scripts routing one process's outbound traffic through Cloudflare WARP using kernel WireGuard — no cloudflared or userspace VPN daemon, aimed at tiny budget VPSes.</td>
+<td>让单个进程的出站流量走 Cloudflare WARP（内核 WireGuard），无需 cloudflared 或用户态守护进程，适合内存紧张的廉价 VPS。<br>Shell scripts routing one process's outbound traffic through Cloudflare WARP using kernel WireGuard — no cloudflared or userspace VPN daemon, aimed at tiny budget VPSes.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/print_over_openwrt">print_over_openwrt</a></td>
 <td>10-21 → 10-22</td>
 <td style="text-align: right;">Lua</td>
 <td style="text-align: right;">1</td>
-<td>在 OpenWrt 盒子上用两个 Lua 守护进程伪造 Brother SNMP 与 LPR 服务，让 Android 的 Brother Print Service 能通过 USB 打印机打印。</td>
-<td>Two Lua daemons for OpenWrt that emulate a Brother printer's SNMP and LPR services so Android's Brother Print Service can print over USB.</td>
+<td>在 OpenWrt 盒子上用两个 Lua 守护进程伪造 Brother SNMP 与 LPR 服务，让 Android 的 Brother Print Service 能通过 USB 打印机打印。<br>Two Lua daemons for OpenWrt that emulate a Brother printer's SNMP and LPR services so Android's Brother Print Service can print over USB.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/post-quantum">post-quantum</a></td>
 <td>12-04 → 12-20</td>
 <td style="text-align: right;">HTML</td>
 <td style="text-align: right;">0</td>
-<td>“PQ HTTPS Reality Check”仪表盘：区分后量子密钥交换与后量子证书签名，实测 8 家联署公司和 20 个 PQC 推广站点，并检查 Chrome 2027 年对 P-256 CA 的不信任期限。</td>
-<td>“PQ HTTPS Reality Check” dashboard separating post-quantum key exchange from post-quantum certificate signatures, measuring 8 signatory companies and 20 PQC-promoting sites, plus Chrome's 2027 P-256 CA distrust rules.</td>
+<td>“PQ HTTPS Reality Check”仪表盘：区分后量子密钥交换与后量子证书签名，实测 8 家联署公司和 20 个 PQC 推广站点，并检查 Chrome 2027 年对 P-256 CA 的不信任期限。<br>“PQ HTTPS Reality Check” dashboard separating post-quantum key exchange from post-quantum certificate signatures, measuring 8 signatory companies and 20 PQC-promoting sites, plus Chrome's 2027 P-256 CA distrust rules.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/InboxPush">InboxPush</a></td>
 <td>11-21 → 11-21</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0</td>
-<td>只留下可行性文档的未完成想法：用 Web Push 把邮件通知推到浏览器；因 OAuth/Refresh Token 与推送凭据的维护成本而放弃。</td>
-<td>Abandoned idea with only a feasibility write-up: delivering email notifications to browsers via Web Push, dropped over the burden of OAuth/refresh tokens and push credentials.</td>
+<td>只留下可行性文档的未完成想法：用 Web Push 把邮件通知推到浏览器；因 OAuth/Refresh Token 与推送凭据的维护成本而放弃。<br>Abandoned idea with only a feasibility write-up: delivering email notifications to browsers via Web Push, dropped over the burden of OAuth/refresh tokens and push credentials.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/ntv">ntv</a></td>
 <td>01-12 → 01-12</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">0</td>
-<td>在 Vercel 上演示双向流式 ANSI 彩色回显的最小项目；已失败，因为 Vercel 会缓冲整个请求体。</td>
-<td>Minimal demo of bidirectional streaming with ANSI-colored echo on Vercel; Failed because Vercel buffers the whole request body.</td>
+<td>在 Vercel 上演示双向流式 ANSI 彩色回显的最小项目；已失败，因为 Vercel 会缓冲整个请求体。<br>Minimal demo of bidirectional streaming with ANSI-colored echo on Vercel; Failed because Vercel buffers the whole request body.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/zig-wasm-git">zig-wasm-git</a></td>
 <td>08-22 → 10-11</td>
 <td style="text-align: right;">JS / Zig (WASM)</td>
 <td style="text-align: right;">2</td>
-<td>纯 Zig（无 libc）编译成约 100KB WASM 的 Git 协议引擎，不依赖文件系统或 git 命令，直接把任意 Git HTTP 远端当版本化 blob 存储读写；已发 npm 包。</td>
-<td>A Git protocol engine written in pure Zig (no libc), compiled to ~100KB WASM; with no filesystem or git binary it treats any Git HTTP remote as a versioned blob store; published on npm.</td>
+<td>纯 Zig（无 libc）编译成约 100KB WASM 的 Git 协议引擎，不依赖文件系统或 git 命令，直接把任意 Git HTTP 远端当版本化 blob 存储读写；已发 npm 包。<br>A Git protocol engine written in pure Zig (no libc), compiled to ~100KB WASM; with no filesystem or git binary it treats any Git HTTP remote as a versioned blob store; published on npm.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/git2www-zerocopy">git2www-zerocopy</a></td>
 <td>06-10 → 06-10</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">3</td>
-<td>从 <code>.pack</code> 文件直接零拷贝提供静态资源的实验服务器：读取 pack 中已 zlib 压缩的 blob，用 <code>sendfile()</code> 和 <code>Content-Encoding: deflate</code> 原样发给浏览器，免解压重压；blob SHA 直接当 ETag。</td>
-<td>Experimental static server serving pre-compressed blobs straight from Git packfiles via <code>sendfile()</code> and <code>Content-Encoding: deflate</code> — no inflate/recompress; blob SHA-1 doubles as ETag.</td>
+<td>从 <code>.pack</code> 文件直接零拷贝提供静态资源的实验服务器：读取 pack 中已 zlib 压缩的 blob，用 <code>sendfile()</code> 和 <code>Content-Encoding: deflate</code> 原样发给浏览器，免解压重压；blob SHA 直接当 ETag。<br>Experimental static server serving pre-compressed blobs straight from Git packfiles via <code>sendfile()</code> and <code>Content-Encoding: deflate</code> — no inflate/recompress; blob SHA-1 doubles as ETag.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/p.est.im">p.est.im</a></td>
 <td>01-10 → 01-11</td>
 <td style="text-align: right;">TypeScript</td>
 <td style="text-align: right;">1</td>
-<td>部署在 Cloudflare Workers + D1 的极简粘贴板：<code>curl -T</code> 或管道上传，自动识别图片扩展名和尺寸，<code>.md</code> 自动渲染；靠边缘缓存压低 D1 读取。</td>
-<td>Minimal paste service on Cloudflare Workers + D1: upload with <code>curl -T</code> or a pipe, auto-detect image extensions/dimensions, render <code>.md</code>, and use edge caching to minimize D1 reads.</td>
+<td>部署在 Cloudflare Workers + D1 的极简粘贴板：<code>curl -T</code> 或管道上传，自动识别图片扩展名和尺寸，<code>.md</code> 自动渲染；靠边缘缓存压低 D1 读取。<br>Minimal paste service on Cloudflare Workers + D1: upload with <code>curl -T</code> or a pipe, auto-detect image extensions/dimensions, render <code>.md</code>, and use edge caching to minimize D1 reads.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/rss_aggr">rss_aggr</a></td>
 <td>05-12 → 12-21</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">3</td>
-<td>RSS 长期归档器：抓取源、把正文清洗为 Markdown 永久保存、可选 AI 分类打分，生成每日静态页与 JSON Feed；状态存 <code>data</code> 分支，由 GitHub Actions 定时运行。</td>
-<td>Long-term RSS archiver: fetches feeds, cleans article HTML into Markdown for permanent storage, optionally classifies/scores with AI, and publishes daily static pages and JSON Feeds; state lives on a <code>data</code> branch, run by GitHub Actions.</td>
+<td>RSS 长期归档器：抓取源、把正文清洗为 Markdown 永久保存、可选 AI 分类打分，生成每日静态页与 JSON Feed；状态存 <code>data</code> 分支，由 GitHub Actions 定时运行。<br>Long-term RSS archiver: fetches feeds, cleans article HTML into Markdown for permanent storage, optionally classifies/scores with AI, and publishes daily static pages and JSON Feeds; state lives on a <code>data</code> branch, run by GitHub Actions.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/BudgetVPS">BudgetVPS</a></td>
 <td>11-12 → 12-19</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">0</td>
-<td>廉价 VPS 比价表：按 pid 顺扫 WHMCS 购物车抓取 DediRock、RackNerd、Hosteons 的套餐配置与价格，生成可搜索排序的静态页面，每日自动更新。</td>
-<td>Budget VPS price comparison: sequentially crawls WHMCS carts (DediRock, RackNerd, Hosteons) for plans and prices, publishing a searchable/sortable static page refreshed daily.</td>
+<td>廉价 VPS 比价表：按 pid 顺扫 WHMCS 购物车抓取 DediRock、RackNerd、Hosteons 的套餐配置与价格，生成可搜索排序的静态页面，每日自动更新。<br>Budget VPS price comparison: sequentially crawls WHMCS carts (DediRock, RackNerd, Hosteons) for plans and prices, publishing a searchable/sortable static page refreshed daily.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/Distill-SVG">Distill-SVG</a></td>
 <td>08-07 → 11-05</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">7</td>
-<td>「蒸矢」：把界面截图语义重建为可编辑 SVG（扁平色或线框），文字保持可选真实文本、图标描摹/抠出、照片裁剪嵌入或隐私占位；支持 Apple Vision / RapidOCR，并提供 macOS dmg。</td>
-<td>“Distill-SVG”: semantically reconstructs UI screenshots as editable SVG (flat-color or wireframe), keeping real selectable text, tracing/cutting icons, cropping photos or replacing them for privacy; uses Apple Vision/RapidOCR and ships macOS DMGs.</td>
+<td>「蒸矢」：把界面截图语义重建为可编辑 SVG（扁平色或线框），文字保持可选真实文本、图标描摹/抠出、照片裁剪嵌入或隐私占位；支持 Apple Vision / RapidOCR，并提供 macOS dmg。<br>“Distill-SVG”: semantically reconstructs UI screenshots as editable SVG (flat-color or wireframe), keeping real selectable text, tracing/cutting icons, cropping photos or replacing them for privacy; uses Apple Vision/RapidOCR and ships macOS DMGs.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/Printscreen-SVG">Printscreen-SVG</a></td>
 <td>12-15 → 12-16</td>
 <td style="text-align: right;">TypeScript</td>
 <td style="text-align: right;">0</td>
-<td>书签工具：把当前网页保存为单个自包含 SVG（真实 <code>&lt;text&gt;</code>、矢量布局、内联图片），全程本地运行；支持整页/选区、懒加载预载等选项。</td>
-<td>Bookmarklet that saves the current page as one self-contained SVG with real <code>&lt;text&gt;</code>, vector layout and inlined images, running fully locally; supports whole-page/region capture, lazy-content preloading and more.</td>
+<td>书签工具：把当前网页保存为单个自包含 SVG（真实 <code>&lt;text&gt;</code>、矢量布局、内联图片），全程本地运行；支持整页/选区、懒加载预载等选项。<br>Bookmarklet that saves the current page as one self-contained SVG with real <code>&lt;text&gt;</code>, vector layout and inlined images, running fully locally; supports whole-page/region capture, lazy-content preloading and more.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/playlet">playlet</a></td>
 <td>05-30 → 05-31</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">2</td>
-<td>浏览器书签版 DLNA 客户端：注入到 NAS 的 DLNA 页面里，用 fetch + SOAP 浏览和播放媒体，无需安装任何原生 App 或本地守护进程。</td>
-<td>Bookmarklet DLNA client: injected into a NAS's DLNA index page, it browses and plays media via fetch + SOAP with no native app or local daemon.</td>
+<td>浏览器书签版 DLNA 客户端：注入到 NAS 的 DLNA 页面里，用 fetch + SOAP 浏览和播放媒体，无需安装任何原生 App 或本地守护进程。<br>Bookmarklet DLNA client: injected into a NAS's DLNA index page, it browses and plays media via fetch + SOAP with no native app or local daemon.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/play2mi">play2mi</a></td>
 <td>01-11 → 10-12</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">15</td>
-<td>让小米小爱音箱播放任意 URL 音乐的书签工具：米家扫码登录，直连小米官方 API，支持播放与 TTS，无需下载客户端。</td>
-<td>Bookmarklet that plays any URL on Xiaomi Xiao Ai speakers: Mi Home QR login, direct calls to official Xiaomi APIs, playback and TTS, no client install.</td>
+<td>让小米小爱音箱播放任意 URL 音乐的书签工具：米家扫码登录，直连小米官方 API，支持播放与 TTS，无需下载客户端。<br>Bookmarklet that plays any URL on Xiaomi Xiao Ai speakers: Mi Home QR login, direct calls to official Xiaomi APIs, playback and TTS, no client install.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/audio-editor">audio-editor</a></td>
 <td>04-11 → 04-12</td>
 <td style="text-align: right;">HTML / JS</td>
 <td style="text-align: right;">0</td>
-<td>单文件浏览器音频编辑器：打开/追加音频、裁剪、淡入淡出、归一化、变速变增益、撤销，并可用 WASM 编码器导出 WAV/MP3/AAC；不上传文件。</td>
-<td>Single-file browser audio editor: open/append, trim, fade, normalize, speed/gain, undo, and export WAV/MP3/AAC through lazy-loaded WASM encoders; nothing is uploaded.</td>
+<td>单文件浏览器音频编辑器：打开/追加音频、裁剪、淡入淡出、归一化、变速变增益、撤销，并可用 WASM 编码器导出 WAV/MP3/AAC；不上传文件。<br>Single-file browser audio editor: open/append, trim, fade, normalize, speed/gain, undo, and export WAV/MP3/AAC through lazy-loaded WASM encoders; nothing is uploaded.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/MVC-Secrecy">MVC-Secrecy</a></td>
 <td>11-09 → 11-10</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">0</td>
-<td>安全教学原型：把 UI 动作从“环境权限”改成一次性、绑定设备与会话上下文的 capability，含 ECDSA P-256 设备密钥、XSS 实验室、审计与撤销；Node 22+ 零依赖。</td>
-<td>Teaching prototype replacing ambient authority with one-use, device-bound capabilities per UI action, with ECDSA P-256 device keys, an XSS lab, audit and revocation; Node 22+, zero dependencies.</td>
+<td>安全教学原型：把 UI 动作从“环境权限”改成一次性、绑定设备与会话上下文的 capability，含 ECDSA P-256 设备密钥、XSS 实验室、审计与撤销；Node 22+ 零依赖。<br>Teaching prototype replacing ambient authority with one-use, device-bound capabilities per UI action, with ECDSA P-256 device keys, an XSS lab, audit and revocation; Node 22+, zero dependencies.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/ToT">ToT</a></td>
 <td>06-20 → 07-13</td>
 <td style="text-align: right;">TypeScript</td>
 <td style="text-align: right;">0</td>
-<td>Tree of Threads：跑在 Cloudflare Workers 上的 AI 聊天系统，把对话组织成可生长、分叉、折叠的树，支持 Markdown 标题即分支、Passkey 登录、D1 存储和可配置模型供应商。</td>
-<td>Tree of Threads: an AI chat system on Cloudflare Workers that organizes conversation as a growing, branching, collapsible tree, with Markdown headings as branches, Passkey login, D1 storage and configurable model providers.</td>
+<td>Tree of Threads：跑在 Cloudflare Workers 上的 AI 聊天系统，把对话组织成可生长、分叉、折叠的树，支持 Markdown 标题即分支、Passkey 登录、D1 存储和可配置模型供应商。<br>Tree of Threads: an AI chat system on Cloudflare Workers that organizes conversation as a growing, branching, collapsible tree, with Markdown headings as branches, Passkey login, D1 storage and configurable model providers.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/wx-bot">wx-bot</a></td>
 <td>06-11 → 07-12</td>
 <td style="text-align: right;">TypeScript</td>
 <td style="text-align: right;">0</td>
-<td>微信 Bot 管理平台：通过 <code>@tencent-weixin/openclaw-weixin</code> 对接腾讯 iLink API，提供 Web 界面收发文本/图片/语音/文件/视频；Next.js 16 + Vercel + Turso + Passkey。</td>
-<td>WeChat bot management platform built on the official <code>@tencent-weixin/openclaw-weixin</code> iLink API, with a web UI for text/image/voice/file/video messaging; Next.js 16 on Vercel, Turso and Passkey.</td>
+<td>微信 Bot 管理平台：通过 <code>@tencent-weixin/openclaw-weixin</code> 对接腾讯 iLink API，提供 Web 界面收发文本/图片/语音/文件/视频；Next.js 16 + Vercel + Turso + Passkey。<br>WeChat bot management platform built on the official <code>@tencent-weixin/openclaw-weixin</code> iLink API, with a web UI for text/image/voice/file/video messaging; Next.js 16 on Vercel, Turso and Passkey.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/ArcVita">ArcVita</a></td>
 <td>08-21 → 09-15</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">0</td>
-<td>「成事儿时间轴」：以“做事”为主线组织历史人物经历的时间轴原型，支持同时代人物年龄对比、帝王/天下共主世系坐标与横向滑动浏览。</td>
-<td>“ArcVita” timeline prototype that frames historical figures around the projects they carried out, with contemporary age comparison, a continuous ruler chronology and horizontal browsing.</td>
+<td>「成事儿时间轴」：以“做事”为主线组织历史人物经历的时间轴原型，支持同时代人物年龄对比、帝王/天下共主世系坐标与横向滑动浏览。<br>“ArcVita” timeline prototype that frames historical figures around the projects they carried out, with contemporary age comparison, a continuous ruler chronology and horizontal browsing.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/luanti">luanti</a></td>
 <td>07-11 → 07-11</td>
 <td style="text-align: right;">Lua</td>
 <td style="text-align: right;">0</td>
-<td>自动更新的 MineClonia（Luanti 游戏）Wiki：GitHub Actions 定时检测上游源码变化，用 Lua mock 解析物品/合成/生物数据，生成 VitePress 站点并部署 Pages。</td>
-<td>Auto-updating MineClonia (Luanti game) wiki: GitHub Actions watches upstream changes, a Lua mock parses items/recipes/mobs, and VitePress builds/deploys the site to Pages.</td>
+<td>自动更新的 MineClonia（Luanti 游戏）Wiki：GitHub Actions 定时检测上游源码变化，用 Lua mock 解析物品/合成/生物数据，生成 VitePress 站点并部署 Pages。<br>Auto-updating MineClonia (Luanti game) wiki: GitHub Actions watches upstream changes, a Lua mock parses items/recipes/mobs, and VitePress builds/deploys the site to Pages.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/pinglish">pinglish</a></td>
 <td>01-21 → 11-01</td>
 <td style="text-align: right;">HTML</td>
 <td style="text-align: right;">0</td>
-<td>一次“如果汉语拼音生在今天”的公开设计练习：提出纯 ASCII、可逆的 Pinglish v1.0 方案，附汉字⇄拼音⇄Pinglish 转换器和 39 个知乎回答的双语档案站。</td>
-<td>A public design exercise asking what Hanyu Pinyin would look like today: the ASCII-only, reversible Pinglish v1.0 proposal, a character⇄Pinyin⇄Pinglish converter, and a bilingual archive of 39 Zhihu answers.</td>
+<td>一次“如果汉语拼音生在今天”的公开设计练习：提出纯 ASCII、可逆的 Pinglish v1.0 方案，附汉字⇄拼音⇄Pinglish 转换器和 39 个知乎回答的双语档案站。<br>A public design exercise asking what Hanyu Pinyin would look like today: the ASCII-only, reversible Pinglish v1.0 proposal, a character⇄Pinyin⇄Pinglish converter, and a bilingual archive of 39 Zhihu answers.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/2007-2021">2007-2021</a></td>
 <td>12-21 → 12-21</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">0</td>
-<td>「观影英雄墙」：把 2007–2021 年豆瓣标记看过的 1412 部电影做成可按年/月浏览的静态海报墙，100% 真实海报（AVIF），带评分、短评和“英雄档案”弹窗，纯静态可离线。</td>
-<td>“Hero Wall”: a static poster wall of 1,412 films logged on Douban from 2007–2021, browsable by year/month, with real posters (AVIF), ratings, short reviews and per-film profile modals; works offline.</td>
+<td>「观影英雄墙」：把 2007–2021 年豆瓣标记看过的 1412 部电影做成可按年/月浏览的静态海报墙，100% 真实海报（AVIF），带评分、短评和“英雄档案”弹窗，纯静态可离线。<br>“Hero Wall”: a static poster wall of 1,412 films logged on Douban from 2007–2021, browsable by year/month, with real posters (AVIF), ratings, short reviews and per-film profile modals; works offline.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/kitesurf-standalone">kitesurf-standalone</a>（fork）</td>
 <td>11-15 → 11-16</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0</td>
-<td>Cloudflare 实验性浏览器引擎 Kitesurf（在 Workers 上解析 HTML/CSS、执行 JS、截图，并说 CDP）的 fork，可在 x86-64 上运行。</td>
-<td>Fork of Cloudflare's experimental Kitesurf browser engine (HTML/CSS/JS + screenshots on Workers, speaking CDP), runs on x86-64.</td>
+<td>Cloudflare 实验性浏览器引擎 Kitesurf（在 Workers 上解析 HTML/CSS、执行 JS、截图，并说 CDP）的 fork，可在 x86-64 上运行。<br>Fork of Cloudflare's experimental Kitesurf browser engine (HTML/CSS/JS + screenshots on Workers, speaking CDP), runs on x86-64.</td>
 </tr>
 </tbody>
 </table>
@@ -302,8 +274,7 @@
 <th>创建年 → 2026 末次推送</th>
 <th style="text-align: right;">语言 Lang</th>
 <th style="text-align: right;">★</th>
-<th>2026 年做了什么（中文）</th>
-<th>What happened in 2026 (English)</th>
+<th>说明 Description</th>
 </tr>
 </thead>
 <tbody>
@@ -312,102 +283,175 @@
 <td>2025-10 → 01-15</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">0</td>
-<td>Python 版交互式 traceroute（curses UI、IPv4/IPv6、抖动统计、IPIP 地理信息）；2026-01-16 博客发文介绍。</td>
-<td>Python traceroute with curses UI, dual stack, per-hop jitter stats and IP geolocation; presented in a January 2026 blog post.</td>
+<td>Python 版交互式 traceroute（curses UI、IPv4/IPv6、抖动统计、IPIP 地理信息）；2026-01-16 博客发文介绍。<br>Python traceroute with curses UI, dual stack, per-hop jitter stats and IP geolocation; presented in a January 2026 blog post.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/atproto-worker">atproto-worker</a></td>
 <td>2025-09 → 11-10</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">2</td>
-<td>AT Protocol 发布器 / 轻量 PDS on Workers；2026-11 完成 M1：owner 签名 P-256 密钥、Firehose Durable Object 的 SQLite 实时账本、浏览器控制台与密钥轮换。</td>
-<td>AT Protocol publisher / lightweight PDS on Workers; Nov 2026 M1 adds owner-signed P-256 keys, a live SQLite ledger in the Firehose Durable Object, a browser console and key rotation.</td>
+<td>AT Protocol 发布器 / 轻量 PDS on Workers；2026-11 完成 M1：owner 签名 P-256 密钥、Firehose Durable Object 的 SQLite 实时账本、浏览器控制台与密钥轮换。<br>AT Protocol publisher / lightweight PDS on Workers; Nov 2026 M1 adds owner-signed P-256 keys, a live SQLite ledger in the Firehose Durable Object, a browser console and key rotation.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/s0cks5">s0cks5</a></td>
 <td>2025-05 → 11-28</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">0</td>
-<td>“山寨 SOCKS5”：在线路上版本字节替换，由路由器上的 tc/eBPF 双向改写、服务端直接说变体</td>
-<td>“Counterfeit SOCKS5”: swaps version byte on the wire, rewritten by tc/eBPF on the router and spoken natively by the server; updated Nov 2026.</td>
+<td>“山寨 SOCKS5”：在线路上版本字节替换，由路由器上的 tc/eBPF 双向改写、服务端直接说变体<br>“Counterfeit SOCKS5”: swaps version byte on the wire, rewritten by tc/eBPF on the router and spoken natively by the server; updated Nov 2026.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/gitweets">gitweets</a>（fork）</td>
 <td>2023-11 → 12-16</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">10</td>
-<td>以 git commit 为推文的静态微博；2026-07 改版复刻微信「朋友圈」界面，并用 git notes + GitHub GraphQL 增加评论和管理页。</td>
-<td>Microblog rendered from git commit history; July 2026 revamp recreates a WeChat Moments-style feed and adds comments via git notes + GitHub GraphQL plus an admin page.</td>
+<td>以 git commit 为推文的静态微博；2026-07 改版复刻微信「朋友圈」界面，并用 git notes + GitHub GraphQL 增加评论和管理页。<br>Microblog rendered from git commit history; July 2026 revamp recreates a WeChat Moments-style feed and adds comments via git notes + GitHub GraphQL plus an admin page.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/req4cmt">req4cmt</a></td>
 <td>2022-11 → 09-24</td>
 <td style="text-align: right;">JavaScript</td>
 <td style="text-align: right;">20</td>
-<td>基于 Cloudflare Worker + git-http 的无广告评论插件；2026-02 用 isomorphic-git 实现 sparse checkout &amp; commit，避免克隆整个仓库。</td>
-<td>Ad-free comment plugin on Cloudflare Workers using git-http; Feb 2026 added isomorphic-git sparse checkout/commit to avoid cloning the whole repo.</td>
+<td>基于 Cloudflare Worker + git-http 的无广告评论插件；2026-02 用 isomorphic-git 实现 sparse checkout &amp; commit，避免克隆整个仓库。<br>Ad-free comment plugin on Cloudflare Workers using git-http; Feb 2026 added isomorphic-git sparse checkout/commit to avoid cloning the whole repo.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/ddns.est.im">ddns.est.im</a></td>
 <td>2013-04 → 11-02</td>
 <td style="text-align: right;">Python</td>
 <td style="text-align: right;">3</td>
-<td>动态 DNS / DNS 实验服务；2026-11 新增 “DDNS Version lookup”：用 <code>nslookup</code> 版本号形式查询该版本发布年份（如 <code>redis-2.3</code> → <code>20.10.3.1</code>）。</td>
-<td>Dynamic DNS / DNS playground; Nov 2026 added “DDNS Version lookup”, resolving version-like names to release years (e.g. <code>redis-2.3</code> → <code>20.10.3.1</code>).</td>
+<td>动态 DNS / DNS 实验服务；2026-11 新增 “DDNS Version lookup”：用 <code>nslookup</code> 版本号形式查询该版本发布年份（如 <code>redis-2.3</code> → <code>20.10.3.1</code>）。<br>Dynamic DNS / DNS playground; Nov 2026 added “DDNS Version lookup”, resolving version-like names to release years (e.g. <code>redis-2.3</code> → <code>20.10.3.1</code>).</td>
 </tr>
 <tr>
 <td><a href="https://github.com/est/def.est.im">def.est.im</a></td>
 <td>2013-01 → 11-24</td>
 <td style="text-align: right;">TypeScript</td>
 <td style="text-align: right;">6</td>
-<td>AI 批量生成的英汉学习者词典；2026-08 基于 Cloudflare Workers 重写（URL 即词条 SSR、D1 三表、未收录词按需生成），约 44,916 词条 / 72,289 义项。</td>
-<td>AI-generated English–Chinese learner's dictionary; Aug 2026 rewrite on Cloudflare Workers with URL-as-entry SSR, a three-table D1 schema and on-demand generation for missing words; ~44,916 entries / 72,289 senses.</td>
+<td>AI 批量生成的英汉学习者词典；2026-08 基于 Cloudflare Workers 重写（URL 即词条 SSR、D1 三表、未收录词按需生成），约 44,916 词条 / 72,289 义项。<br>AI-generated English–Chinese learner's dictionary; Aug 2026 rewrite on Cloudflare Workers with URL-as-entry SSR, a three-table D1 schema and on-demand generation for missing words; ~44,916 entries / 72,289 senses.</td>
 </tr>
 </tbody>
 </table>
 <h3>lab.est.im 杂项</h3>
-<ul>
-<li><a href="https://lab.est.im/celestial_dial">celestial_dial</a> 地心说星盘<br />
-    三轮同心盘（月亮/太阳/岁星）拨动儒略日，全屏鱼眼子夜天幕 + 地心视差行星套圈回退环<br />
-    Geocentric three-ring dial driving Julian Day, with a full-screen fisheye midnight sky and geocentric-parallax planetary loops.</li>
-<li><a href="https://lab.est.im/galactic_spiral">galactic_spiral</a> 银河旋臂</li>
-<li><a href="https://lab.est.im/svg-clock">svg-clock</a> SVG 时钟</li>
-<li><a href="https://lab.est.im/mmap-wordcount">mmap-wordcount</a> mmap 打开文件，按空格拆分所有unicode 文本，统计词频的代码benchmark，对比 Opus 4.6, Gemini 3/3.1, Codex 5.3, Qwen, DeepSeek, Grok, MiMo, GLM, Kimi, MiniMax</li>
-<li><a href="https://lab.est.im/border-3d">border-3d</a> — 只用 CSS border 三角形实时渲染 3D 三叶结，不使用 canvas/WebGL/SVG。<br />
-  Real-time 3D trefoil rendered entirely from CSS border-triangle divs — no canvas/WebGL/SVG.</li>
-<li><a href="https://lab.est.im/ttf">ttf</a> — 用 JS/Python 从零构造极简 TTF 字体、操作 cmap 实现零宽字符。<br />
-  Minimal TTF font construction and cmap hacking for zero-width characters.</li>
-<li><a href="https://lab.est.im/term_art">term_art</a> — 终端 3D 旋转文字、涟漪、云、跑马灯等 ASCII 动画。<br />
-  Terminal ASCII animations: 3D rotating text, ripple, clouds, marquee.</li>
-<li><a href="https://lab.est.im/tcp_rto">tcp_rto</a> — 验证“低 TTL 静默丢包 → TCP 重传”和“MSG_ZEROCOPY 在首传/重传之间改被 pin 的页换 payload”的原语；<br />
-  POC proving TTL-drop retransmission and MSG_ZEROCOPY page-swap payload mutation between first send and retransmission</li>
-<li><a href="https://lab.est.im/tcp_info">tcp_info</a> (macOS) — 逆向 macOS 私有 TCP_INFO(选项 0x200, 424 字节, pack(4)) 读出 tcpi_snd_nxt/tcpi_rcv_nxt，并用 tcpdump 逐包核对 seq/ack 完全一致。<br />
-  Reverse-engineered macOS private TCP_INFO to read seq/ack from a live socket, verified byte-for-byte against tcpdump.</li>
-<li><a href="https://lab.est.im/suexec">suexec</a> — 几十行 C 的 setuid-root 启动器，按 $PATH 查找并提升 real uid/gid，替代 sudo。<br />
-  Tiny setuid-root launcher that searches PATH and promotes real uid/gid instead of sudo.</li>
-<li><a href="https://lab.est.im/h3">h3</a> — HTTP/3 客户端与 WebTransport over QUIC（aioquic）实验。<br />
-  HTTP/3 client and WebTransport-over-QUIC experiments.</li>
-<li><a href="https://lab.est.im/py3-tls">py3-tls</a> — Python TLS SNI 回调里取客户端 IP（通过 asyncio transport owner）、异步 TLS 服务端实验。<br />
-  Python TLS SNI callback extracting client IP via asyncio transport owner, async TLS servers.</li>
-<li><a href="https://lab.est.im/mimocode-hooks">mimocode-hooks</a> — 给 MiMoCode 编码 agent 写的 hook<br />
-  任务完成后桌面通知，带 tmux/终端焦点检测、子代理状态、权限等待判断，避免打扰。<br />
-  A hook for the MiMoCode coding agent that sends a desktop notification when a task finishes, with tmux/terminal focus detection and subagent/permission-state gating.</li>
-<li><a href="https://lab.est.im/wechat_channel">wechat_channel</a> — 接入/改造微信通道插件（OpenClaw WeChat plugin 相关）。</li>
-<li><a href="https://lab.est.im/git-fr">git-fr</a> 可断点续传 git fetch</li>
-<li><a href="https://lab.est.im/xhtml">xhtml</a> HTML5 的 xml entity</li>
-<li><a href="https://lab.est.im/vertical-rl">vertical-rl</a> — 古诗词竖排；</li>
-<li><a href="https://lab.est.im/passkey">passkey</a> — 无服务端 WebAuthn 登录 demo</li>
-<li><a href="https://lab.est.im/form-anti">form-anti</a>-bot (FormGuard) — 基于打字节奏/粘贴/鼠标行为的反爬提交检测</li>
-<li><a href="https://lab.est.im/map_without_js">map_without_js</a> — 纯 CSS 地图平移</li>
-<li><a href="https://lab.est.im/mmm">mmm</a> — 微信朋友圈设计规范与复刻</li>
-<li><a href="https://lab.est.im/GoT">GoT</a> — 图结构 LLM 对话范式研究报告</li>
-<li><a href="https://lab.est.im/ECG">ECG</a> — 带声音的模拟心电图；</li>
-<li><a href="https://lab.est.im/starring">starring</a> 观影群星谱 — 增量长卷海报动画</li>
-<li><a href="https://lab.est.im/zen-tree">zen-tree</a></li>
-<li><a href="https://lab.est.im/grad-flow">grad-flow</a> 首页混色动画</li>
-<li><a href="https://lab.est.im/hscroll">hscroll</a> 水平滚动</li>
-<li><a href="https://lab.est.im/log-table">log-table</a> 对数表。这个特别适合教娃</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>项目 Project</th>
+<th>说明 Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://lab.est.im/celestial_dial">celestial_dial</a> 地心说星盘</td>
+<td>地心说星盘：拨动月亮/太阳/岁星三圈，把年月日变成全屏鱼眼星夜里行星的视差回退环。<br>A geocentric star-dial: spin the Moon/Sun/Jupiter rings and drive a full-screen fisheye night sky where planets loop backward in parallax.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/galactic_spiral">galactic_spiral</a> 银河旋臂</td>
+<td>一道“银河旋臂”题，6 个模型交卷：同一个 prompt 下从 1.8KB 到 20KB 的密度波星系，并排看差距。<br>One “galactic spiral” prompt, six model submissions — density-wave galaxies from 1.8KB to 20KB, side by side.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/svg-clock">svg-clock</a> SVG 时钟</td>
+<td>8 个模型写的纯 SVG 时钟，无一行 JavaScript，只靠 SMIL/CSS 走时。<br>Pure-SVG clocks from 8 model attempts — ticking with zero JavaScript, only SMIL/CSS.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/mmap-wordcount">mmap-wordcount</a></td>
+<td>“用 mmap 省内存统计词频”的模型代码 benchmark：参考实现增量 UTF-8 解码，多数模型直接整文件读入破功。<br>A memory-saving mmap word-count benchmark: the reference streams UTF-8 chunks while most models just read the whole file.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/border-3d">border-3d</a></td>
+<td>不用 canvas/WebGL/SVG，只用 CSS border 三角形实时拼出一只旋转的 3D 三叶结。<br>A rotating 3D trefoil built in real time from nothing but CSS border triangles.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/ttf">ttf</a></td>
+<td>在浏览器里手写 TTF 二进制、改 cmap，造出零宽字符；另附 464 字节的最小有效字体。<br>Hand-building TTF binaries and patching cmap in the browser for zero-width glyphs, with a 464-byte minimal font.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/term_art">term_art</a></td>
+<td>终端里的 3D 旋转立体字、涟漪、云朵和跑马灯——Bash + Unicode 方块即可。<br>3D rotating titles, ripples, drifting clouds and marquee text in the terminal — Bash + Unicode blocks.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/tcp_rto">tcp_rto</a></td>
+<td>让中间人先看到 A、服务器最终收到 B：利用低 TTL 丢包、TCP 重传与 MSG_ZEROCOPY 改页的网络原语 POC。<br>Observer sees A, server ends up with B: a POC using TTL drops, TCP retransmission and MSG_ZEROCOPY page mutation.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/tcp_info">tcp_info</a> (macOS)</td>
+<td>从 macOS 私有 TCP_INFO 里抠出实时 seq/ack，与 tcpdump 逐包对账完全一致。<br>Prying live seq/ack out of macOS's private TCP_INFO and matching tcpdump packet-for-packet.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/suexec">suexec</a></td>
+<td>1.4KB 的真·setuid-root 启动器，不用 sudo、无密码跑任意命令。<br>A 1.4KB setuid-root launcher that runs any command as root without sudo or a password.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/h3">h3</a></td>
+<td>aioquic 的 HTTP/3 客户端 + WebTransport 双向流回显，配浏览器端自签证书校验 demo。<br>HTTP/3 client and WebTransport bidirectional-echo server with a browser-side cert-pinning demo.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/py3-tls">py3-tls</a></td>
+<td>在 Python TLS SNI 回调里反查 asyncio transport，拿到客户端真实 IP。<br>Digging the real client IP out of asyncio transports inside a Python TLS SNI callback.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/mimocode-hooks">mimocode-hooks</a></td>
+<td>给 MiMoCode agent 的完成通知 hook：会判断终端是否在前台、有没有子代理/等权限，不打扰人。<br>A completion-notify hook for the MiMoCode agent that skips pings when your terminal isn't focused or subagents/permissions are pending.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/wechat_channel">wechat_channel</a></td>
+<td>纯 Python 复刻微信 iLink 协议：扫码登录、长轮询收消息、发文本图片与加密上传。<br>A pure-Python take on WeChat's iLink protocol: QR login, long-poll receive, text/image sending and encrypted upload.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/git-fr">git-fr</a></td>
+<td>可断点续传的 git fetch：先只拉 commit/tree，再按 500 blob 小批回填，烂网也能下完。<br>Resumable git fetch: fetch commits/trees first, then backfill blobs in 500-blob batches until the repo lands.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/xhtml">xhtml</a></td>
+<td>366 字节测试：XHTML 内部 DTD 的自定义实体（含 <code>&lt;img&gt;</code>）今天还能不能用。<br>A 366-byte probe: do XHTML internal-DTD custom entities (even an <code>&lt;img&gt;</code>) still render today?</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/vertical-rl">vertical-rl</a></td>
+<td>用 CSS <code>writing-mode: vertical-rl</code> 做从右到左的古诗词竖排，短诗/长诗/超长诗各有排法。<br>Classical Chinese vertical typesetting with <code>writing-mode: vertical-rl</code>, from short poems to multi-column epics.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/passkey">passkey</a></td>
+<td>零服务端 Passkey 登录 demo：WebAuthn 注册、验证、查看凭证全在浏览器 localStorage 完成。<br>A serverless Passkey demo: WebAuthn registration, login and credential inspection all in browser localStorage.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/form-anti-bot">form-anti-bot</a> (FormGuard)</td>
+<td>FormGuard——靠打字节奏、粘贴、键鼠活动与蜜罐给表单提交打 0–100 风险分的反爬库。<br>FormGuard — a zero-dependency anti-spam library scoring form submissions 0–100 from typing rhythm, paste, pointer activity and honeypots.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/map_without_js">map_without_js</a></td>
+<td>一行 JS 都不用，7×7 hover 热区靠兄弟选择器 + CSS 变量平滑平移地图。<br>Zero-JS map panning: a 7×7 hover grid drives sibling-selector CSS variables and smooth transforms.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/mmm">mmm</a></td>
+<td>微信朋友圈的逐项量化设计规范 + 31KB 单文件高保真复刻页。<br>A dimension-by-dimension WeChat Moments design spec plus a 31KB single-file high-fidelity rebuild.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/GoT">GoT</a></td>
+<td>为什么线性聊天框不够用？一份图结构 LLM 对话研究，外加可三档缩放的“AI 思维报纸”演示。<br>Why linear chat logs fall short: a graph-structured LLM conversation study plus a three-level semantic-zoom “AI thinking newspaper” demo.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/ECG">ECG</a></td>
+<td>会叫的网页心电图：Web Audio 合成约 1000Hz 滴声，Canvas 画 P-QRS-T 波形，BPM 可调 40–180。<br>A beeping web ECG monitor: Web Audio ~1000Hz beeps, a live canvas P-QRS-T trace and a 40–180 BPM slider.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/starring">starring</a> 观影群星谱</td>
+<td>「观影群星谱」——一张会随角色增加自动变长的 SVG 电影海报长卷，带入场聚光、NEW 星标与观影小票。<br>“Starring” — an SVG film-poster scroll that grows as characters are added, with spotlight entry, NEW badges and viewing-slip modals.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/zen-tree">zen-tree</a></td>
+<td>会随昼夜光线变色的递归樱花树，花瓣与落叶缓缓飘落。<br>A recursive cherry tree that shifts with a day-night light cycle while blossoms and leaves drift down.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/grad-flow">grad-flow</a></td>
+<td>WebGL 单文件流体渐变：任意数量的加权颜色在噪声里流动混合，带调色 UI。<br>A single-file WebGL fluid gradient: any number of weighted colours blended through flowing noise, with a palette UI.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/hscroll">hscroll</a></td>
+<td>报纸式纯 CSS 横向阅读：桌面多栏、手机单栏，满屏一页、无 JS，像刷报纸一样横滑。<br>Newspaper-style CSS horizontal reading: multi-column desktop, single-column mobile, full-screen pages, no JS.</td>
+</tr>
+<tr>
+<td><a href="https://lab.est.im/log-table">log-table</a></td>
+<td>会自己讲解的《常用对数表》：查表、反查、逐格高亮拆解——特别适合教娃。<br>A self-explaining common-logarithm table: lookup, reverse lookup and step-by-step cell highlighting — great for teaching kids.</td>
+</tr>
+</tbody>
+</table>
 <p>我有点分不清楚，到底是我在驾驶AI，还是AI在压榨我的 hobby 💡 idea</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2026-12-21T22:17:00+08:00">2026-12-21</time></p>
