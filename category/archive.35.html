@@ -54,23 +54,6 @@
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/627372"  rel="bookmark" >
-              <h2 class="card-title">好久不blogging了，改行twitter了</h2>
-            </a>
-            <p class="card-text"><p>发现很多时候blogging都是一句话说完，长篇大论的越来越少了，也确实懒得blogging了。</p>
-<p>基本都在twitter上吹水了。。。。。。</p>
-<p>当年blog那么多category，基本都很少update了。</p>
-<p>看来需要当年才开始玩电脑的激情啊～～</p></p>
-            <div class="card-subtext muted-text">
-              <p>Posted <time datetime="2008-04-27T00:00:00+08:00">2008-04-27</time></p>
-<p>archive</p>            </div>
-          </article>
-        </div>
-
-
-        <!-- new article -->
-        <div class="card blog-card">
-          <article class="card-body">
             <a href="/archives/627396"  rel="bookmark" >
               <h2 class="card-title">【转贴】HP大中华区总裁孙振耀退休十五天后九大感言</h2>
             </a>
@@ -199,6 +182,25 @@ Carly Fiorina曾经对我说过“这个世界上有好想法的人很多，但�
 我离开时，有两位好朋友送给我两个不同的祝语，Baron的是“多年功过化烟尘”，杨华的是“莫春者，风乎舞雩，咏而归”，它们分别代表了我离开惠普及走向未来的心情。<br />
 我总结人生有三个阶段，一个阶段是为现实找一份工作，一个阶段是为现实，但可以选择一份自己愿意投入的工作，一个阶段是为理想去做一些事情。<br />
 我珍惜我的福气，感激HP及同事、好朋友给我的支持，鼓励及协助，这篇文字化我心声的文章与好友分享。</p></p>
+            <div class="card-subtext muted-text">
+              <p>Posted <time datetime="2008-04-27T00:00:00+08:00">2008-04-27</time></p>
+<p>archive</p>            </div>
+          </article>
+        </div>
+
+
+        <!-- new article -->
+        <div class="card blog-card">
+          <article class="card-body">
+            <a href="/archives/544014"  rel="bookmark" >
+              <h2 class="card-title">让squid, privoxy, polipo, varnish见鬼去吧，我用3proxy！</h2>
+            </a>
+            <p class="card-text"><p>说说为啥子要选择<a href="http://3proxy.ru/">3proxy</a>。说到代理，Windows下第一反映就是CCProxy，当然Linux下就是著名的squid。但是squid其实是一种cache，用来单纯做代理似乎有点浪费，而且我们做代理并不需要很强大的cache功能，相反，很多时候我们希望禁用掉cache，所以我选择了3proxy，只有HTTP代理功能，小巧方便。</p>
+<p>同样的开源产品有TinyProxy，但是TinyProxy不支持父级socks代理，而且安全漏洞也比3proxy多。</p>
+<p>使用3Proxy一般是为了给intranet搭建上游代理为socks的HTTP代理网关。例如TOR或者SSH。</p>
+<p>官方网站：<a href="http://3proxy.ru/">http://3proxy.ru/</a><br />
+下载：<a href="http://3proxy.ru/download/">http://3proxy.ru/download/</a><br />
+配置文档：<a href="http://3proxy.ru/doc/html/man3/3proxy.cfg.3.html">http://3proxy.ru/doc/html/man3/3proxy.cfg.3.html</a></p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-04-27T00:00:00+08:00">2008-04-27</time></p>
 <p>archive</p>            </div>
@@ -766,16 +768,12 @@ things are done now, I guess I'd better learn how to do it."</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/625808"  rel="bookmark" >
-              <h2 class="card-title">[python]解决xmpp.simplexml出现xml.parsers.expat.ExpatError: not well-formed</h2>
+            <a href="/archives/625802"  rel="bookmark" >
+              <h2 class="card-title">Say ¥€$ to OOXML</h2>
             </a>
-            <p class="card-text"><p>编码问题一直是非纯Unicode编程语言的痛！</p>
-<p>做一个小东西的时候用到了 xmpppy，有一句代码是：<br />
-<code>oob = xmpp.simplexml.XML2Node( u'&lt;x xmlns="jabber ![:x](http://static.blogcn.com/wp-includes/images/smilies/icon_mad.gif) ![:o](http://static.blogcn.com/wp-includes/images/smilies/icon_surprised.gif) ob"&gt;&lt;url&gt;http://labs.dormforce.net/services/&lt;/url&gt;&lt;desc&gt;测试&lt;/desc&gt;&lt;/x&gt;' )</code></p>
-<p>调试的时候老是出现 'ascii' codec can't encode characters in position 65-66: ordinal not in range(12 <img alt="8)" src="http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif" /></p>
-<p>调试了很久发现xmpp的库源码没有使用utf-8，打开 <code>_python_lib_path_ /xmpp/simplexml.py</code> ，在开头添加一句<code>#coding:utf-8</code></p>
-<p>问题解决。</p>
-<p>一般来说，彻底搞定Python的编码有3个地方要检查：1. 控制台编码 2. 文件保存编码 3. 文件编码标志</p></p>
+            <p class="card-text"><p><img alt="M$ ooxml" src="http://news.mydrivers.com/img/20080227/S10281336.jpg" /></p>
+<p>微软用钱开路，把OOXML弄成了ISO标准，¥€$！！！</p>
+<p>ps HTML里的转义字符 &yen; &#165;表示的 Janpanese yen, U+00A5 ISOnum，那么¥和￥有啥子区别呢？</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-03-31T00:00:00+08:00">2008-03-31</time></p>
 <p>archive</p>            </div>
@@ -786,12 +784,16 @@ things are done now, I guess I'd better learn how to do it."</p>
         <!-- new article -->
         <div class="card blog-card">
           <article class="card-body">
-            <a href="/archives/625802"  rel="bookmark" >
-              <h2 class="card-title">Say ¥€$ to OOXML</h2>
+            <a href="/archives/625808"  rel="bookmark" >
+              <h2 class="card-title">[python]解决xmpp.simplexml出现xml.parsers.expat.ExpatError: not well-formed</h2>
             </a>
-            <p class="card-text"><p><img alt="M$ ooxml" src="http://news.mydrivers.com/img/20080227/S10281336.jpg" /></p>
-<p>微软用钱开路，把OOXML弄成了ISO标准，¥€$！！！</p>
-<p>ps HTML里的转义字符 &yen; &#165;表示的 Janpanese yen, U+00A5 ISOnum，那么¥和￥有啥子区别呢？</p></p>
+            <p class="card-text"><p>编码问题一直是非纯Unicode编程语言的痛！</p>
+<p>做一个小东西的时候用到了 xmpppy，有一句代码是：<br />
+<code>oob = xmpp.simplexml.XML2Node( u'&lt;x xmlns="jabber ![:x](http://static.blogcn.com/wp-includes/images/smilies/icon_mad.gif) ![:o](http://static.blogcn.com/wp-includes/images/smilies/icon_surprised.gif) ob"&gt;&lt;url&gt;http://labs.dormforce.net/services/&lt;/url&gt;&lt;desc&gt;测试&lt;/desc&gt;&lt;/x&gt;' )</code></p>
+<p>调试的时候老是出现 'ascii' codec can't encode characters in position 65-66: ordinal not in range(12 <img alt="8)" src="http://static.blogcn.com/wp-includes/images/smilies/icon_cool.gif" /></p>
+<p>调试了很久发现xmpp的库源码没有使用utf-8，打开 <code>_python_lib_path_ /xmpp/simplexml.py</code> ，在开头添加一句<code>#coding:utf-8</code></p>
+<p>问题解决。</p>
+<p>一般来说，彻底搞定Python的编码有3个地方要检查：1. 控制台编码 2. 文件保存编码 3. 文件编码标志</p></p>
             <div class="card-subtext muted-text">
               <p>Posted <time datetime="2008-03-31T00:00:00+08:00">2008-03-31</time></p>
 <p>archive</p>            </div>
