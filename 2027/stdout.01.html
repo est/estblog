@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>2027 开年就折腾 – est の 输入 输出和出入</title>
+<link rel="icon" href="https://est.im/favicon.svg">
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self' https://disqus.com https://player.bilibili.com https://www.youtube.com;">
+    <link href="https://feeds.feedburner.com/initiative" type="application/rss+xml" rel="alternate" title="est の 输入 输出和出入 RSS Feed" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="2027 开年就折腾" />
+
+    <link rel="canonical" href="https://blog.est.im/2027/stdout.01" />
+    <meta property="og:url" content="https://blog.est.im/2027/stdout.01">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2027 开年就折腾">
+
+    <link rel="stylesheet" href="/theme/css/normalize.min.css" />
+    <link rel="stylesheet" href="/theme/css/style.css" />
+
+
+    <style>
+      body {
+        background: #ecedef url("/theme/img/ignasi_pattern_s.png") repeat;
+      }
+    </style>
+  </head>
+  <body class="single-body">
+<nav class="nav-bar side-padding">
+  <h1 class="nav-header"><a href="/" class="nav-text">
+    est の 输入 输出和出入
+  </a></h1>
+  <div class="hamburger-menu">
+    <button>
+      <span></span>
+      <span></span>
+    </button>
+    <ul id="menu" class="hamburger-menu-overlay">
+      <li><a href="/" class="hamburger-menu-overlay-link">Home</a></li>
+      <li><a href="https://feeds.feedburner.com/initiative" class="hamburger-menu-overlay-link">RSS</a></li>
+      <li><a href="/about" class="hamburger-menu-overlay-link">About</a></li>
+      <li><a href="/category" class="hamburger-menu-overlay-link">Category</a></li>
+
+    </ul>
+  </div>
+</nav>    <main class="content side-text-padding">
+<article class="post">
+  <header class="post-header">
+    <h2 class="post-title">2027 开年就折腾</h2>
+    <p class="post-date">Posted <time datetime="2027-01-01T11:35:00+08:00">2027-01-01</time> | <span>stdout</span></p>
+  </header>
+
+  
+  <p>2026年最后2天， <code>est.im</code> 以及 <code>*.est.im</code> 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了</p>
+<p>看了下域名废了，而且 sni socks5 一个都没放过，想了半天，发现可以自签名了</p>
+<pre><code>openssl req -x509 -nodes -newkey mldsa65 \
+    -keyout &quot;$tmpkey&quot; \
+    -out &quot;$tmpcrt&quot; \
+    -days &quot;$DAYS&quot; \
+    -subj &quot;/CN=$HOST&quot; \
+    -addext &quot;subjectAltName=DNS:$HOST,DNS:*.$HOST&quot; \
+    -addext &quot;basicConstraints=critical,CA:FALSE&quot; \
+    -addext &quot;keyUsage=critical,digitalSignature&quot; \
+    -addext &quot;extendedKeyUsage=serverAuth&quot;
+</code></pre>
+<p>需要OpenSSL 3.5+，服务器Ubuntu v22 v24 这种 LTS 居然都不能apt升级。神了奇。</p>
+<p>chrome/edge 实测有效的办法为：</p>
+<p><code>--ignore-certificate-errors-spki-list='BASE64' --host-resolver-rules='MAP some-shit-domain IPv4, MAP *.other-shit-domain [IPv6]'</code></p>
+<p>另外实测 Astra 6.3， Qwen 4都已经上线了安全拦截，一问细节直接拒绝作答。我丢！短暂的窗口又要关上了么。还好买了独立部署的 Deepseek 订阅，得以快速解决问题。以后有背景的团队让AI全自动抓指纹，那以后民间彻底没得玩了。</p>
+<p>2027年动荡的一年啊。</p>
+</article>
+
+<div class="comments">
+  <h2>Comments</h2>
+  <script type="text/javascript" defer src="https://c.est.im/req4cmt.js"></script>
+</div>    </main>
+
+
+  </body>
+
+</html>

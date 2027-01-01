@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"><channel><title>est の 输入 输出和出入</title><link>https://blog.est.im/</link><description>This blog is rated 🔞, viewer discretion is advised</description><lastBuildDate>Fri, 01 Jan 2027 11:35:00 +0800</lastBuildDate><item><title>2027 开年就折腾</title><link>https://blog.est.im/2027/stdout01</link><description>&lt;p&gt;2026年最后2天， &lt;code&gt;est.im&lt;/code&gt; 以及 &lt;code&gt;*.est.im&lt;/code&gt; 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了&lt;/p&gt;
+<rss version="2.0"><channel><title>est の 输入 输出和出入</title><link>https://blog.est.im/</link><description>This blog is rated 🔞, viewer discretion is advised</description><lastBuildDate>Fri, 01 Jan 2027 11:35:00 +0800</lastBuildDate><item><title>2027 开年就折腾</title><link>https://blog.est.im/2027/stdout.01</link><description>&lt;p&gt;2026年最后2天， &lt;code&gt;est.im&lt;/code&gt; 以及 &lt;code&gt;*.est.im&lt;/code&gt; 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了&lt;/p&gt;
 &lt;p&gt;看了下域名废了，而且 sni socks5 一个都没放过，想了半天，发现可以自签名了&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;openssl req -x509 -nodes -newkey mldsa65 \
     -keyout &amp;quot;$tmpkey&amp;quot; \
@@ -13,9 +13,9 @@
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;需要OpenSSL 3.5+，服务器Ubuntu v22 v24 这种 LTS 居然都不能apt升级。神了奇。&lt;/p&gt;
 &lt;p&gt;chrome/edge 实测有效的办法为：&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;--ignore-certificate-errors-spki-list='BASE64' --host-resolver-rules='MAP some-shit-domain [IPv6], MAP other-shit-domain IPv4'&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;--ignore-certificate-errors-spki-list='BASE64' --host-resolver-rules='MAP some-shit-domain IPv4, MAP *.other-shit-domain [IPv6]'&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;另外实测 Astra 6.3， Qwen 4都已经上线了安全拦截，一问细节直接拒绝作答。我丢！短暂的窗口又要关上了么。还好买了独立部署的 Deepseek 订阅，得以快速解决问题。以后有背景的团队让AI全自动抓指纹，那以后民间彻底没得玩了。&lt;/p&gt;
-&lt;p&gt;2027年动荡的一年啊。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Fri, 01 Jan 2027 11:35:00 +0800</pubDate><guid isPermaLink="false">tag:None,2027-01-01:/2027/stdout01</guid><category>stdout</category></item><item><title>转笔转出来的宿命论</title><link>https://blog.est.im/2026/stderr-42</link><description>&lt;p&gt;无意中刷到 &lt;a href="https://x.com/est_says/status/2138145794343768167"&gt;365字节python代码&lt;/a&gt; 控制22自由度机械手转笔&lt;/p&gt;
+&lt;p&gt;2027年动荡的一年啊。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Fri, 01 Jan 2027 11:35:00 +0800</pubDate><guid isPermaLink="false">tag:None,2027-01-01:/2027/stdout.01</guid><category>stdout</category></item><item><title>转笔转出来的宿命论</title><link>https://blog.est.im/2026/stderr-42</link><description>&lt;p&gt;无意中刷到 &lt;a href="https://x.com/est_says/status/2138145794343768167"&gt;365字节python代码&lt;/a&gt; 控制22自由度机械手转笔&lt;/p&gt;
 &lt;pre&gt;&lt;code class="language-python"&gt;play=lambda e:([],[[
     ((ord(c)+26)%226-127)*.014 for c in (
         'Æ«x¤sUɡų|Ŧ®kbLYrZ2S&amp;lt;ûS&amp;gt;9:.=^QU78nŬng%UJYC&amp;lt;7/'
