@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"><channel><title>est の 输入 输出和出入</title><link>https://blog.est.im/</link><description>This blog is rated 🔞, viewer discretion is advised</description><lastBuildDate>Wed, 30 Dec 2026 15:26:00 +0800</lastBuildDate><item><title>转笔转出来的宿命论</title><link>https://blog.est.im/2026/stderr-42</link><description>&lt;p&gt;无意中刷到 &lt;a href="https://x.com/est_says/status/2138145794343768167"&gt;365字节python代码&lt;/a&gt; 控制22自由度机械手转笔&lt;/p&gt;
+<rss version="2.0"><channel><title>est の 输入 输出和出入</title><link>https://blog.est.im/</link><description>This blog is rated 🔞, viewer discretion is advised</description><lastBuildDate>Fri, 01 Jan 2027 11:35:00 +0800</lastBuildDate><item><title>2027 开年就折腾</title><link>https://blog.est.im/2027/stdout01</link><description>&lt;p&gt;2026年最后2天， &lt;code&gt;est.im&lt;/code&gt; 以及 &lt;code&gt;*.est.im&lt;/code&gt; 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了&lt;/p&gt;
+&lt;p&gt;看了下域名废了，而且 sni socks5 一个都没放过，想了半天，发现可以自签名了&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;openssl req -x509 -nodes -newkey mldsa65 \
+    -keyout &amp;quot;$tmpkey&amp;quot; \
+    -out &amp;quot;$tmpcrt&amp;quot; \
+    -days &amp;quot;$DAYS&amp;quot; \
+    -subj &amp;quot;/CN=$HOST&amp;quot; \
+    -addext &amp;quot;subjectAltName=DNS:$HOST,DNS:*.$HOST&amp;quot; \
+    -addext &amp;quot;basicConstraints=critical,CA:FALSE&amp;quot; \
+    -addext &amp;quot;keyUsage=critical,digitalSignature&amp;quot; \
+    -addext &amp;quot;extendedKeyUsage=serverAuth&amp;quot;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;需要OpenSSL 3.5+，服务器Ubuntu v22 v24 这种 LTS 居然都不能apt升级。神了奇。&lt;/p&gt;
+&lt;p&gt;chrome/edge 实测有效的办法为：&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;--ignore-certificate-errors-spki-list='BASE64' --host-resolver-rules='MAP some-shit-domain [IPv6], MAP other-shit-domain IPv4'&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;另外实测 Astra 6.3， Qwen 4都已经上线了安全拦截，一问细节直接拒绝作答。我丢！短暂的窗口又要关上了么。还好买了独立部署的 Deepseek 订阅，得以快速解决问题。以后有背景的团队让AI全自动抓指纹，那以后民间彻底没得玩了。&lt;/p&gt;
+&lt;p&gt;2027年动荡的一年啊。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Fri, 01 Jan 2027 11:35:00 +0800</pubDate><guid isPermaLink="false">tag:None,2027-01-01:/2027/stdout01</guid><category>stdout</category></item><item><title>转笔转出来的宿命论</title><link>https://blog.est.im/2026/stderr-42</link><description>&lt;p&gt;无意中刷到 &lt;a href="https://x.com/est_says/status/2138145794343768167"&gt;365字节python代码&lt;/a&gt; 控制22自由度机械手转笔&lt;/p&gt;
 &lt;pre&gt;&lt;code class="language-python"&gt;play=lambda e:([],[[
     ((ord(c)+26)%226-127)*.014 for c in (
         'Æ«x¤sUɡų|Ŧ®kbLYrZ2S&amp;lt;ûS&amp;gt;9:.=^QU78nŬng%UJYC&amp;lt;7/'
@@ -2738,33 +2754,4 @@ ARGSPARSER_EMIT_MARKDOWN=1 Meta/ladybird.py run ladybird -- --help
 &lt;p&gt;阈值太高了，就跟毒品OD一样。要逆转回去不太现实。&lt;/p&gt;
 &lt;p&gt;millennials也会沉迷，但是它们可能古早的记忆里有那么一点投入意愿和耐受度。。。&lt;/p&gt;
 &lt;hr /&gt;
-&lt;p&gt;今日的胡思乱想就到这了。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Mon, 23 Nov 2026 23:32:00 +0800</pubDate><guid isPermaLink="false">tag:None,2026-11-23:/2026/stderr-32</guid><category>stderr</category></item><item><title>2025 PISA 和 科举</title><link>https://blog.est.im/2026/stderr-31</link><description>&lt;p&gt;从Scott Young大神那里看到一篇 &lt;a href="https://www.scotthyoung.com/blog/2026/09/01/book-review-chinas-examination-hell/"&gt;Book Review: China’s Examination Hell&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;文章开头 PISA 那个中日韩 霸榜让我想起最近的一篇文章 &lt;a href="https://mp.weixin.qq.com/s/odz0IryDRCyjjAVBJIsCTw"&gt;曾经的“教育神话”跌落神坛？解析最新PISA成绩单背后来自芬兰的沉思&lt;/a&gt;。是的，Scott文章还是2022的数据，实际上2025的最新测评结果已经出了&lt;/p&gt;
-&lt;p&gt;&lt;img referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HRs2LcGbwAEwsym?format=jpg&amp;name=large" /&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.reddit.com/r/Infographics/comments/1wkllcq/r"&gt;reddit上&lt;/a&gt;也有讨论，关于是否选择最好的学校去参加评比&lt;/p&gt;
-&lt;p&gt;当然，跟朋友说起这个，一定避免不了谈及 考试刷分 啦，中国没创新啦，于是又想起 &lt;a href="https://movie.douban.com/subject/26425404/"&gt;9.z mod Kina&lt;/a&gt; 这个2013年的纪录片，丹麦9年z班 VS 中国初三13班。&lt;a href="https://www.bilibili.com/video/BV1Zx411P7Wh/"&gt;B站有全片&lt;/a&gt; 。甚至评论区有现场怪：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;2023-09-20 20:26 &lt;a href="https://space.bilibili.com/163929951"&gt;@战争牧师&lt;/a&gt; 卧槽 那个09年那个我去参加过。。。。。作为中国中学代表。不幸的是 当时整个学校拍出来年纪倒数一群人去。。。。卧槽 不错比如我除了语文良好 数学及格 剩下都是不及格的主。还有一个被列为轻度智障的一个哥们 简单的说都是些中专选手。。。我特么一下子遥远的记忆想起来了。。&lt;br /&gt;
-@吃炸鸡的人 啥意思？你参加了这个节目？&lt;br /&gt;
-@战争牧师 回复 @吃炸鸡的人 :对。当时初三最关键的时候 班主任压根不愿意读书的好的人去。浪费时间 然后就派遣了学渣们前去 。。。。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;既然说起创新，这部片给我印象最深的就这个&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" src="/images/2026/stderr-31-01.avif" /&gt;&lt;/p&gt;
-&lt;p&gt;回到PISA，2025年这次&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" src="/images/2026/stderr-31-02.avif" /&gt;&lt;/p&gt;
-&lt;p&gt;证明，90后这一代是读写 数学 科学的巅峰人类了，以后一代不如一代 🤣 &lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;说完PISA，回到 Scott 这篇文章里提到这本书《中国的考试地狱》。它主要讨论的是科举，我一直比较讨厌这种历史宏观视角。我想说说科举的书可能忽略另一个家庭视角：&lt;/p&gt;
-&lt;p&gt;你有5个孩子（在古代常见），老大身体好喜欢打架，送去领主从军，将来或许建功立业；老二女儿嫁出去 pass，老三聪明伶俐会交际，最好的选择当然是经营家族事业；老四女儿嫁出去 pass；老五因为老大老三都陆续开展工作了，能给家里一点支撑了，他没事儿干，就喜欢研究学问。这个时候家里最优的选择肯定是送去读书。所谓“惟愿孩儿愚且鲁，无灾无难到公卿”&lt;/p&gt;
-&lt;p&gt;古代中国汉地的「户籍」制度，编户齐民，比 科举 传统深厚得多。&lt;/p&gt;
-&lt;p&gt;军功有致死风险，生意或许会经营失败，读书反而是一个能保底给家族带来生机的可能。&lt;/p&gt;
-&lt;p&gt;至于现代中国，其实解放后，读书并不是唯一出路，但是80年代以后有了一个特别政策——独生子女。你是父母，你怎么给子女规划未来选择？&lt;/p&gt;
-&lt;p&gt;当然了，有杠精会说，科举也没那么好考，失败了也没出路。呃，其实吧，古代科举失败风险很低。家族甚至都不仅是直系，而是以 村 为单位的。&lt;br /&gt;
-即便考不上举人。中个秀才，在流官身边做个文职幕僚之类的，甚至秀才落第，也能称霸一方了。&lt;/p&gt;
-&lt;p&gt;哦对了，还有个差点忘了。他妈的读书人考功名之后减免赋税。。。。这比你经商牛逼到哪里去了。甚至你家里都不需要有土地和财产。别人可以挂靠你的“功名”身份&lt;/p&gt;
-&lt;p&gt;中国古代汉地，农业地区的人口，你可以想象成，从出生就欠了官家的钱。到了政权统治后期，关中 华北平原 大片「撂荒」，因为开垦就意味着高昂的徭役 兵役 和税收成本。但是 科举可以让这笔「原罪」一笔勾销。&lt;/p&gt;
-&lt;p&gt;那么问题来了，现代中国为啥也那么多人投入学习？我觉得，底层社会不要脸，没规矩，财富很可能随时灰飞烟灭，上层虽然也烂，但是终究要好些——城乡差别。有人说越发达的地方越规范。虽然上海也有 红楼 这类匪夷所思的事，但是绝大部分时候，中高层跟你没利益冲突。不会为了鸡毛蒜皮的原因跟小市民过不去。&lt;/p&gt;
-&lt;p&gt;在欧美，读书不是唯一出路，可能中世纪 你觉得领主烂可以移民到别的领主哪里去，城邦和商贸发达。甚至大航海 殖民地 就是因为老家的「熟地」种种原因待不下去的动因。&lt;/p&gt;
-&lt;p&gt;近现代，特别是左翼运动，欧美法律也保证了底层的基本秩序和利益分配。&lt;/p&gt;
-&lt;p&gt;中国在古代属于 没法流动了。东边大海，西边沙漠，北边 steppie 南边 jungle 都是没法拓殖的。日本 韩国 新加坡 一样的问题。甚至这些国家考试就是为了出国（包括大陆）&lt;/p&gt;
-&lt;p&gt;我的理解是这样。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Mon, 23 Nov 2026 22:20:00 +0800</pubDate><guid isPermaLink="false">tag:None,2026-11-23:/2026/stderr-31</guid><category>stderr</category></item></channel></rss>
+&lt;p&gt;今日的胡思乱想就到这了。&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">est</dc:creator><pubDate>Mon, 23 Nov 2026 23:32:00 +0800</pubDate><guid isPermaLink="false">tag:None,2026-11-23:/2026/stderr-32</guid><category>stderr</category></item></channel></rss>
